@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- 🌟 SEO 核心設定 -->
-    <meta name="description" content="香港尖沙咀 Y O'Clock 隱世地下酒吧呈獻：沉浸式調酒工作坊。1人即開班，包含3杯完整調酒，體驗100%真實吧檯實戰！">
-    <meta name="keywords" content="cocktail workshop, 調酒工作坊, 調酒班, 香港調酒班, 尖沙咀好去處, Y O'Clock, speakeasy">
+    <meta name="description" content="香港尖沙咀 Y O'Clock 隱世地下酒吧呈獻：沉浸式調酒工作坊。1人即開班，包含3杯完整調酒＋神秘專屬禮物，體驗100%真實吧檯實戰！">
+    <meta name="keywords" content="cocktail workshop, 調酒工作坊, 調酒班, 香港調酒班, 尖沙咀好去處, Y O'Clock, speakeasy, cocktail class hong kong">
     <meta name="author" content="Y O'Clock">
 
     <!-- 📱 社群分享預覽設定 -->
@@ -44,7 +44,10 @@
                         gold: { 300: '#F3E5AB', 400: '#E5C07B', 500: '#D4AF37', 600: '#AA771C' },
                         dark: { 800: '#1A1A1A', 900: '#0A0A0A', 950: '#050505' },
                     },
-                    fontFamily: { sans: ['"Noto Serif TC"', 'sans-serif'], serif: ['"Cormorant Garamond"', 'serif'] },
+                    fontFamily: {
+                        sans: ['"Noto Serif TC"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
                     backgroundImage: {
                         'gold-gradient': 'linear-gradient(135deg, #BF953F 0%, #FCF6BA 30%, #B38728 60%, #FBF5B7 85%, #AA771C 100%)',
                     }
@@ -81,14 +84,23 @@
 <body class="font-sans antialiased pb-20 md:pb-0">
 
     <!-- 🎁 KOL 專屬 VIP 頂部提示條 (網址帶 ?ref=kol 時自動顯示) -->
-    <div id="kol-vip-banner" class="hidden fixed top-0 left-0 right-0 z-50 bg-gold-gradient text-black py-2.5 px-4 text-center text-xs md:text-sm font-bold tracking-wider shadow-[0_4px_20px_rgba(212,175,55,0.45)]">
-        <i class="fa-solid fa-crown mr-1.5"></i> IG KOL 影片觀眾專享：經本連結預約，免費加贈神秘迎賓 Shot！
+    <div id="kol-vip-banner" class="hidden fixed top-0 left-0 right-0 z-50 bg-gold-gradient text-black py-2 px-4 text-center text-xs md:text-sm font-bold tracking-wider shadow-[0_4px_20px_rgba(212,175,55,0.45)]">
+        <i class="fa-solid fa-crown mr-1.5"></i>
+        <span data-i18n="kol_banner">IG KOL 影片觀眾專享：經本連結預約，免費加贈神秘迎賓 Shot！</span>
+    </div>
+
+    <!-- 🌐 右上角語言切換按鈕 (繁中 / EN) -->
+    <div id="lang-switcher-wrap" class="fixed top-4 right-4 z-50 transition-all duration-300">
+        <button onclick="toggleLanguage()"
+                class="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-gold-500/50 text-gold-300 hover:bg-gold-500 hover:text-black text-xs font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(0,0,0,0.6)] transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-globe text-[11px]"></i>
+            <span id="lang-btn-label">EN</span>
+        </button>
     </div>
 
     <!-- Hero Section (動態現場影片背景) -->
-    <header class="relative min-h-[100dvh] flex items-center justify-center text-center px-5 z-10 overflow-hidden bg-black pt-10 pb-16">
+    <header class="relative min-h-[100dvh] flex items-center justify-center text-center px-5 z-10 overflow-hidden bg-black pt-14 pb-16">
         <div class="absolute inset-0 z-0">
-            <!-- 自動靜音循環播放 KOL 現場影片，並保留未載入時的背景圖片 -->
             <video autoplay muted loop playsinline
                    poster="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1800&q=80"
                    class="w-full h-full object-cover object-center opacity-45">
@@ -104,31 +116,32 @@
             </div>
 
             <h1 class="font-serif text-5xl md:text-7xl lg:text-[5.5rem] text-white leading-[1.1] font-bold tracking-wider drop-shadow-2xl">
-                一夜調酒師 <br>
+                <span data-i18n="hero_title">一夜調酒師</span> <br>
                 <span class="text-gradient-gold text-3xl sm:text-4xl md:text-6xl mt-4 md:mt-6 block font-medium tracking-[0.15em] uppercase">Mixology Workshop</span>
             </h1>
 
-            <!-- 強調 1 人即可開班 -->
             <div class="pt-1">
                 <span class="inline-flex items-center justify-center px-6 py-2 border border-gold-500 bg-gold-500/20 text-white font-bold tracking-widest text-xs md:text-sm rounded-full shadow-[0_0_25px_rgba(212,175,55,0.35)]">
-                    <i class="fa-solid fa-user-check text-gold-400 mr-2"></i> 破天荒門檻：1 人即可開班
+                    <i class="fa-solid fa-user-check text-gold-400 mr-2"></i>
+                    <span data-i18n="hero_badge">破天荒門檻：1 人即可開班</span>
                 </span>
             </div>
 
-            <p class="text-sm md:text-lg text-gray-200 max-w-2xl mx-auto leading-loose font-light tracking-wider drop-shadow-lg px-2">
+            <p data-i18n-html="hero_desc" class="text-sm md:text-lg text-gray-200 max-w-2xl mx-auto leading-loose font-light tracking-wider drop-shadow-lg px-2">
                 拋開沉悶的單向教學，這是一場結合了經典技法與 <strong class="text-gold-300 font-medium">100% 真實吧檯實戰</strong> 的高級感官體驗。在專業調酒師一對一引導下，親手調配您的專屬微醺故事。
             </p>
 
             <div class="pt-4 flex flex-col items-center gap-6">
                 <button onclick="document.getElementById('booking-section').scrollIntoView({behavior: 'smooth'})"
-                        class="group relative inline-flex items-center justify-center px-12 md:px-14 py-4 md:py-5 font-serif text-base md:text-lg tracking-widest text-black bg-gold-gradient rounded-full hover:scale-105 active:scale-95 transition-transform font-bold uppercase shadow-[0_0_35px_rgba(212,175,55,0.45)]">
-                    查看方案與立即預約 <i class="fa-solid fa-arrow-down ml-3 text-sm group-hover:translate-y-1 transition-transform"></i>
+                        class="group relative inline-flex items-center justify-center px-10 md:px-14 py-4 md:py-5 font-serif text-base md:text-lg tracking-widest text-black bg-gold-gradient rounded-full hover:scale-105 active:scale-95 transition-transform font-bold uppercase shadow-[0_0_35px_rgba(212,175,55,0.45)]">
+                    <span data-i18n="hero_cta">查看方案與立即預約</span>
+                    <i class="fa-solid fa-arrow-down ml-3 text-sm group-hover:translate-y-1 transition-transform"></i>
                 </button>
 
                 <div class="flex flex-wrap justify-center items-center gap-2.5 md:gap-4 text-xs md:text-sm text-gray-300 tracking-[0.08em] font-light">
-                    <span class="border border-white/15 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-location-dot mr-1.5 text-gold-500"></i> 尖沙咀憙酒店 5F</span>
-                    <span class="border border-white/15 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-clock mr-1.5 text-gold-500"></i> 逢一至四、六 20:00</span>
-                    <span class="border border-white/15 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-wine-glass mr-1.5 text-gold-500"></i> 含 3 杯調酒＋神秘禮物</span>
+                    <span class="border border-white/15 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-location-dot mr-1.5 text-gold-500"></i><span data-i18n="pill_loc">尖沙咀憙酒店 5F</span></span>
+                    <span class="border border-white/15 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-clock mr-1.5 text-gold-500"></i><span data-i18n="pill_time">逢一至四、六 20:00</span></span>
+                    <span class="border border-white/15 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-gift mr-1.5 text-gold-500"></i><span data-i18n="pill_gift">含 3 杯調酒＋神秘專屬禮物</span></span>
                 </div>
             </div>
         </div>
@@ -139,7 +152,7 @@
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
             <!-- 左側：直式 9:16 KOL 實戰影片播放器 -->
-            <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="lg:col-span-5 flex flex-col items-center gap-4">
                 <div class="relative w-full max-w-[300px] aspect-[9/16] rounded-[2rem] p-[2px] bg-gold-gradient shadow-[0_15px_50px_rgba(212,175,55,0.25)]">
                     <div class="relative w-full h-full bg-black rounded-[30px] overflow-hidden">
                         <video id="kol-showcase-video" autoplay muted loop playsinline
@@ -147,43 +160,57 @@
                             <source src="kol-preview.mp4" type="video/mp4">
                         </video>
 
-                        <!-- 頂部標籤 -->
-                        <div class="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                            <span class="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-gold-500/40 text-[11px] text-gold-300 tracking-wider">
-                                <i class="fa-brands fa-instagram mr-1 text-gold-400"></i> 現場直擊
+                        <!-- 頂部標籤與顯眼的開啟聲音按鈕 -->
+                        <div class="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-center z-10">
+                            <span class="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-gold-500/40 text-[11px] text-gold-300 tracking-wider">
+                                <i class="fa-brands fa-instagram mr-1 text-gold-400"></i>
+                                <span data-i18n="kol_live_tag">現場直擊</span>
                             </span>
-                            <button onclick="toggleKolSound()"
-                                    class="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[11px] text-white hover:border-gold-400 transition-colors flex items-center gap-1.5">
+                            <button id="kol-sound-btn" onclick="toggleKolSound()"
+                                    class="px-3.5 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-gold-400/80 text-[11px] font-bold text-gold-300 hover:bg-gold-500 hover:text-black transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(212,175,55,0.35)]">
+                                <span id="kol-sound-dot" class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-ping"></span>
                                 <i id="kol-sound-icon" class="fa-solid fa-volume-xmark"></i>
                                 <span id="kol-sound-text">開啟聲音</span>
                             </button>
                         </div>
 
                         <!-- 底部觀看原片連結 -->
-                        <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex justify-center">
+                        <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/95 via-black/55 to-transparent flex flex-col gap-2">
                             <a href="https://www.instagram.com/reel/De_mGOjyyUq/" target="_blank" rel="noopener noreferrer"
-                               class="w-full text-center py-2.5 px-4 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-black backdrop-blur-md border border-white/20 text-xs font-medium tracking-wider text-white transition-all">
-                                <i class="fa-brands fa-instagram mr-1.5"></i> 前往觀看 IG 原片
+                               class="w-full text-center py-2.5 px-4 rounded-xl bg-white/15 hover:bg-gold-500 hover:text-black backdrop-blur-md border border-white/25 text-xs font-medium tracking-wider text-white transition-all">
+                                <i class="fa-brands fa-instagram mr-1.5"></i>
+                                <span data-i18n="kol_watch_reel">前往觀看 IG 原片</span>
                             </a>
                         </div>
                     </div>
                 </div>
+
+                <!-- ⚠️ 請把下面的「你的IG帳號」換成你們酒吧真實的 IG 帳號 -->
+                <a href="https://www.instagram.com/你的IG帳號/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-xs text-gold-400 hover:text-gold-300 tracking-widest border-b border-gold-500/40 pb-1 transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span data-i18n="follow_ig_link">追蹤 Y O'Clock 官方 Instagram 看更多現場氛圍</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
             </div>
 
             <!-- 右側：兩大獨家賣點 -->
             <div class="lg:col-span-7 space-y-6">
                 <div class="mb-2">
                     <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">Why Y O'Clock</p>
-                    <h2 class="font-serif text-3xl md:text-4xl text-white font-bold tracking-wider">不只是調酒班，更是真實的一夜調酒師</h2>
+                    <h2 data-i18n="why_title" class="font-serif text-2xl sm:text-3xl md:text-[2.15rem] leading-snug text-white font-bold tracking-wider">
+                        不只是調酒課，體驗真正的一夜調酒師
+                    </h2>
                 </div>
 
                 <!-- 賣點 1：真實吧檯實戰 -->
                 <div class="p-7 border border-gold-500/40 rounded-2xl bg-black/80 backdrop-blur-xl relative overflow-hidden group hover:border-gold-500 transition-colors duration-500 shadow-[0_10px_30px_rgba(212,175,55,0.08)]">
                     <div class="absolute -right-10 -top-10 w-40 h-40 bg-gold-500/10 blur-[50px] rounded-full group-hover:bg-gold-500/20 transition-all duration-700"></div>
                     <h3 class="text-lg md:text-xl font-bold mb-3 text-gold-400 flex items-center gap-3 relative z-10 tracking-widest">
-                        <span class="text-2xl">🍸</span> 100% 真實吧檯實戰
+                        <span class="text-2xl">🍸</span>
+                        <span data-i18n="usp1_title">100% 真實吧檯實戰</span>
                     </h3>
-                    <p class="text-gray-300 text-sm leading-relaxed relative z-10 font-light">
+                    <p data-i18n-html="usp1_desc" class="text-gray-300 text-sm leading-relaxed relative z-10 font-light">
                         工作坊進行期間，酒吧維持正常營業並對一般顧客開放。您將在人聲與微醺音樂的真實 Speakeasy 氛圍中學習！當氣氛熱烈時，<strong class="text-white font-medium">您甚至有機會親手為現場顧客調製專屬 Shot！</strong>體驗真正調酒師掌控全場的刺激與魅力。
                     </p>
                 </div>
@@ -191,80 +218,160 @@
                 <!-- 賣點 2：季刊主題制 -->
                 <div class="p-7 border-l-4 border-gold-500 rounded-r-2xl bg-gradient-to-r from-gold-900/25 to-black/80 backdrop-blur-xl">
                     <h3 class="text-lg md:text-xl font-bold mb-3 text-gold-400 flex items-center gap-3 tracking-widest">
-                        <span class="text-2xl">🗓️</span> 期間限定：季刊主題制
+                        <span class="text-2xl">🗓️</span>
+                        <span data-i18n="usp2_title">期間限定：季刊主題制</span>
                     </h3>
-                    <p class="text-gray-300 text-sm leading-relaxed mb-4 font-light">
+                    <p data-i18n-html="usp2_desc" class="text-gray-300 text-sm leading-relaxed mb-4 font-light">
                         為保持每一次體驗的驚喜，我們<strong class="text-white font-medium">每三個月更換全新主題酒單</strong>（未來將陸續推出：便利店創意調酒、水果季、茶香季等）。首發前三個月回歸初心，為您扎實打下經典調酒基礎！
                     </p>
                     <div class="inline-flex items-center gap-2 px-4 py-2 bg-black/70 rounded-full text-gold-400 text-xs font-bold border border-gold-500/45 shadow-[0_0_15px_rgba(212,175,55,0.2)] tracking-widest">
-                        <span class="animate-pulse">🔥</span> 本季限定：【經典之作 The Timeless Classics】
+                        <span class="animate-pulse">🔥</span>
+                        <span data-i18n="usp2_badge">本季限定：【經典之作 The Timeless Classics】</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 極致感官旅程 (三欄照片卡片版) -->
+    <!-- 極致感官旅程 (三欄真實照片卡片) -->
     <section class="py-20 md:py-24 px-5 bg-dark-950 relative z-10 border-y border-white/5">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-14">
                 <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">The Journey</p>
-                <h2 class="font-serif text-3xl md:text-4xl text-white mb-4 tracking-wider">極致感官旅程</h2>
-                <p class="text-gray-400 font-light tracking-wide text-sm mb-6">
+                <h2 data-i18n="journey_title" class="font-serif text-3xl md:text-4xl text-white mb-4 tracking-wider">極致感官旅程</h2>
+                <p data-i18n="journey_sub" class="text-gray-400 font-light tracking-wide text-sm mb-6">
                     完整沉浸式體驗，包含 3 杯完整調酒與專屬紀念環節，絕無冷場。
                 </p>
                 <div class="flex flex-col items-center justify-center gap-2.5">
                     <p class="inline-flex items-center px-5 py-2 rounded-full border border-gold-500/35 bg-gold-900/20 text-gold-400 font-medium text-xs md:text-sm tracking-widest">
-                        <i class="fa-regular fa-clock mr-2"></i> 20:00 開始（因應人數，時長保持彈性）
+                        <i class="fa-regular fa-clock mr-2"></i>
+                        <span data-i18n="journey_time">20:00 開始（因應人數，時長保持彈性）</span>
                     </p>
-                    <p class="text-gray-500 text-xs tracking-widest font-light">* 即使只有 1 人預約，我們依然為您專屬開班 *</p>
+                    <p data-i18n="journey_note" class="text-gray-500 text-xs tracking-widest font-light">* 即使只有 1 人預約，我們依然為您專屬開班 *</p>
                 </div>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-                <!-- PART 1 (日後可將下方 img src 換成 assets/part1.jpg) -->
+                <!-- ⚠️ PART 1：若您上傳的照片檔名不是 part1.jpg，請改為實際檔名 -->
                 <div class="glass-card rounded-2xl overflow-hidden flex flex-col group bg-black/60">
-                    <div class="h-52 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                        <img src="part1.jpg">
+                    <div class="h-56 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                        <img src="part1.jpg" alt="Welcome Drink" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
                     </div>
                     <div class="p-6 md:p-8 flex flex-col flex-grow">
                         <span class="text-gold-500 text-xs font-bold tracking-[0.2em] uppercase mb-2 font-serif">Part I · 1st Drink</span>
-                        <h3 class="text-lg md:text-xl font-bold text-white mb-3 tracking-wider">迎賓特調與經典啟發</h3>
-                        <p class="text-gray-400 font-light text-sm leading-relaxed">
-                            入座後開啟專屬金邊邀請函，享用 Welcome Drink。在輕鬆微醺的氣氛中探索經典調酒的歷史故事，為接下來的實作尋找靈感。
+                        <h3 data-i18n="part1_title" class="text-lg md:text-xl font-bold text-white mb-3 tracking-wider">迎賓特調與經典啟發</h3>
+                        <p data-i18n="part1_desc" class="text-gray-400 font-light text-sm leading-relaxed">
+                            入座後開啟金邊邀請函，享用專屬 Welcome Drink。在輕鬆微醺的氣氛中探索經典調酒的歷史故事，為接下來的實作尋找創作靈感。
                         </p>
                     </div>
                 </div>
 
-                <!-- PART 2 (日後可將下方 img src 換成 assets/part2.jpg) -->
+                <!-- ⚠️ PART 2：若您上傳的照片檔名不是 part2.jpg，請改為實際檔名 -->
                 <div class="glass-card rounded-2xl overflow-hidden flex flex-col group bg-black/60">
-                    <div class="h-52 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                        <img src="part2.jpg">
+                    <div class="h-56 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                        <img src="part2.jpg" alt="Classic Cocktail Making" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
                     </div>
                     <div class="p-6 md:p-8 flex flex-col flex-grow">
                         <span class="text-gold-500 text-xs font-bold tracking-[0.2em] uppercase mb-2 font-serif">Part II · 2nd Drink</span>
-                        <h3 class="text-lg md:text-xl font-bold text-white mb-3 tracking-wider">經典技法實作</h3>
-                        <p class="text-gray-400 font-light text-sm leading-relaxed">
+                        <h3 data-i18n="part2_title" class="text-lg md:text-xl font-bold text-white mb-3 tracking-wider">經典技法實作</h3>
+                        <p data-i18n="part2_desc" class="text-gray-400 font-light text-sm leading-relaxed">
                             走進專業吧檯，由調酒師一對一指導。您將親自使用 Shaker（搖盪）或 Barspoon（攪拌），完成 Mojito、White Lady 或 Manhattan 等經典名作。
                         </p>
                     </div>
                 </div>
 
-                <!-- PART 3 (日後可將下方 img src 換成 assets/part3.jpg) -->
+                <!-- ⚠️ PART 3：若您上傳的照片檔名不是 part3.jpg，請改為實際檔名 -->
                 <div class="glass-card rounded-2xl overflow-hidden flex flex-col group bg-black/60 relative">
-                    <div class="absolute top-4 right-4 z-20 bg-gold-gradient text-black text-[10px] font-bold px-3 py-1 rounded-full tracking-widest shadow-lg">高潮環節</div>
-                    <div class="h-52 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                        <img src="part3.jpg">
+                    <div data-i18n="part3_badge" class="absolute top-4 right-4 z-20 bg-gold-gradient text-black text-[10px] font-bold px-3 py-1 rounded-full tracking-widest shadow-lg">高潮環節</div>
+                    <div class="h-56 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                        <img src="part3.jpg" alt="Bespoke Cocktail" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
                     </div>
                     <div class="p-6 md:p-8 flex flex-col flex-grow">
                         <span class="text-gold-500 text-xs font-bold tracking-[0.2em] uppercase mb-2 font-serif">Part III · 3rd Drink</span>
-                        <h3 class="text-lg md:text-xl font-bold text-white mb-3 tracking-wider">專屬特調與神秘紀念</h3>
-                        <p class="text-gray-400 font-light text-sm leading-relaxed">
+                        <h3 data-i18n="part3_title" class="text-lg md:text-xl font-bold text-white mb-3 tracking-wider">專屬特調與神秘紀念</h3>
+                        <p data-i18n="part3_desc" class="text-gray-400 font-light text-sm leading-relaxed">
                             挑選 1 款基酒搭配手工糖漿，創作代表您的風味。情侶更可體驗「二人共創」。氣氛熱烈時更有機會親手為現場顧客調製 Shot！
                         </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🍸 本季經典酒單風味預覽 (降低新手猶豫) -->
+            <div class="mt-10 glass-card rounded-2xl p-6 md:p-8 border border-gold-500/20">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <p data-i18n="menu_preview_label" class="text-gold-400 text-xs font-bold tracking-[0.2em] uppercase mb-1">本季精選口味方向 · 新手友善</p>
+                        <p data-i18n="menu_preview_sub" class="text-gray-400 text-xs font-light">不會喝酒或喜歡清爽果香？調酒師會依您的口味現場客製調整。</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-full bg-black/70 border border-gold-500/30 text-xs text-gray-200">🌿 Mojito · <span data-i18n="flavor_1">清爽薄荷青檸</span></span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-black/70 border border-gold-500/30 text-xs text-gray-200">🍋 White Lady · <span data-i18n="flavor_2">酸甜柑橘花香</span></span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-black/70 border border-gold-500/30 text-xs text-gray-200">🥃 Manhattan · <span data-i18n="flavor_3">濃厚成熟大人味</span></span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/50 text-xs text-gold-300">✨ Mocktail · <span data-i18n="flavor_4">無酒精特調可選</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 💬 學員真實微醺好評 (Social Proof) -->
+    <section class="py-16 md:py-20 px-5 border-b border-white/5 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">Guest Stories</p>
+                <h2 data-i18n="reviews_title" class="font-serif text-3xl md:text-4xl text-white mb-3 tracking-wide">學員真實微醺評價</h2>
+                <p data-i18n="reviews_sub" class="text-gray-400 font-light text-sm">從一個人來放鬆，到情侶慶祝紀念日，聽聽他們在吧檯後的真實感受</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- 評價 1：單人報名 -->
+                <div class="glass-card p-7 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold-400 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p data-i18n="rev1_text" class="text-gray-300 text-sm font-light leading-relaxed mb-5">
+                            「本來 1 個人報名有點緊張，結果吧檯氣氛超好超 chill！調酒師一對一教學很有耐心，最後氣氛 High 起來還真的讓我親手搖 Shot 給現場客人喝，超有成就感！」
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                        <span class="text-white font-medium">Andrew · <span data-i18n="rev1_tag" class="text-gold-400">單人體驗</span></span>
+                        <span class="text-gray-500">★★★★★</span>
+                    </div>
+                </div>
+
+                <!-- 評價 2：情侶約會（不劇透驚喜內容） -->
+                <div class="glass-card p-7 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold-400 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p data-i18n="rev2_text" class="text-gray-300 text-sm font-light leading-relaxed mb-5">
+                            「跟男朋友週年紀念日來的！從一入座開始就充滿儀式感跟意想不到的小驚喜，兩個人一起調出屬於我們的特調超浪漫，拍照也超好看！」
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                        <span class="text-white font-medium">Vanice · <span data-i18n="rev2_tag" class="text-gold-400">雙人同行</span></span>
+                        <span class="text-gray-500">★★★★★</span>
+                    </div>
+                </div>
+
+                <!-- 評價 3：新手 / Mocktail -->
+                <div class="glass-card p-7 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold-400 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p data-i18n="rev3_text" class="text-gray-300 text-sm font-light leading-relaxed mb-5">
+                            「完全零基礎也能輕鬆上手！我跟不太喝酒的朋友一起來，她直接客製無酒精 Mocktail 一樣超好喝。尖沙咀酒吧平時飲 3 杯都唔止呢個價，仲有神秘禮物帶走！」
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                        <span class="text-white font-medium">Chloe &amp; Sam · <span data-i18n="rev3_tag" class="text-gold-400">閨密聚會</span></span>
+                        <span class="text-gray-500">★★★★★</span>
                     </div>
                 </div>
             </div>
@@ -275,53 +382,61 @@
     <section id="booking-section" class="py-20 md:py-24 px-5 max-w-5xl mx-auto relative z-10 scroll-mt-10">
         <div class="text-center mb-12">
             <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">Reservation</p>
-            <h2 class="font-serif text-3xl md:text-4xl text-white mb-4 tracking-wide">預約工坊 (Booking)</h2>
-            <p class="text-gray-400 font-light tracking-wide text-sm">
-                請先點選方案，再於下方日曆選擇日期。<strong class="text-gold-400">1 人即可預約開班！最多容納 10 人。</strong>
+            <h2 data-i18n="booking_title" class="font-serif text-3xl md:text-4xl text-white mb-4 tracking-wide">預約工坊 (Booking)</h2>
+            <p data-i18n-html="booking_sub" class="text-gray-400 font-light tracking-wide text-sm">
+                請先點選方案，再於下方日曆選擇日期。<strong class="text-gold-400">1 人即可預約開班！每晚最多僅接待 10 位。</strong>
+            </p>
+            <p data-i18n="booking_scarcity" class="text-gold-300/90 text-xs mt-2 tracking-widest font-medium">
+                🔥 精品小班制教學，週五／六前夕及節日席次最快滿額
             </p>
             <div id="kol-booking-badge" class="hidden mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400 text-gold-300 text-xs font-bold tracking-wider">
-                <i class="fa-solid fa-gift"></i> 已套用 IG KOL 專屬禮遇：預約自動加贈迎賓 Shot
+                <i class="fa-solid fa-gift"></i>
+                <span data-i18n="kol_booking_badge">已套用 IG KOL 專屬禮遇：預約自動加贈迎賓 Shot</span>
             </div>
         </div>
 
         <!-- Packages -->
         <div class="grid md:grid-cols-2 gap-8 mb-14">
             <!-- 方案一：單人 -->
-            <div id="pkg-single" onclick="selectPackage('單人體驗 (HK$600)', 'pkg-single', 'btn-single')"
+            <div id="pkg-single" onclick="selectPackage('single', 'pkg-single', 'btn-single')"
                  class="glass-card p-8 rounded-2xl flex flex-col relative overflow-hidden group cursor-pointer">
                 <div class="absolute inset-0 bg-gold-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <h3 class="text-lg font-serif text-gold-400 mb-1 tracking-widest uppercase relative z-10">單人體驗 (Standard)</h3>
-                <div class="text-3xl font-serif text-white mb-6 mt-2 tracking-wide relative z-10">HK$ 600 <span class="text-sm font-sans text-gray-500 font-light">/ 位</span></div>
+                <h3 data-i18n="pkg1_title" class="text-lg font-serif text-gold-400 mb-1 tracking-widest uppercase relative z-10">單人體驗 (Standard)</h3>
+                <div class="text-3xl font-serif text-white mb-6 mt-2 tracking-wide relative z-10">
+                    HK$ 600 <span data-i18n="per_pax" class="text-sm font-sans text-gray-500 font-light">/ 位</span>
+                </div>
                 <ul class="text-gray-300 space-y-3 mb-6 flex-grow font-light text-sm tracking-wide relative z-10">
-                    <li class="flex items-start text-gold-300 font-medium"><span class="text-gold-500 mr-2">✦</span> 包含 3 杯完整調酒（單點價值超過 HK$450）</li>
-                    <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> 完整吧檯實戰場地及調酒師一對一指導</li>
-                    <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> 精選調配：1 款基酒搭配 2-3 款手工糖漿</li>
-                    <li class="flex items-start text-gold-400 font-medium"><span class="text-gold-500 mr-2">✦</span> 獲贈「神秘專屬紀念禮品」</li>
+                    <li class="flex items-start text-gold-300 font-medium"><span class="text-gold-500 mr-2">✦</span><span data-i18n="pkg1_li1">包含 3 杯完整調酒（單點價值超過 HK$450）</span></li>
+                    <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span><span data-i18n="pkg1_li2">完整吧檯實戰場地及調酒師一對一指導</span></li>
+                    <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span><span data-i18n="pkg1_li3">精選調配：1 款基酒搭配 2-3 款手工糖漿</span></li>
+                    <li class="flex items-start text-gold-400 font-medium"><span class="text-gold-500 mr-2">✦</span><span data-i18n="pkg1_li4">獲贈「神秘專屬紀念禮品」</span></li>
                 </ul>
                 <div class="mt-4 relative z-10">
                     <button id="btn-single" class="w-full px-6 py-4 border border-gold-500 text-gold-400 font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 group-hover:bg-gold-500 group-hover:text-black pointer-events-none">
-                        選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2"></i>
+                        <span data-i18n="select_pkg_btn">選擇方案並查看日曆</span> <i class="fa-solid fa-arrow-down ml-2"></i>
                     </button>
                 </div>
             </div>
 
             <!-- 方案二：雙人 -->
-            <div id="pkg-duo" onclick="selectPackage('雙人同行 (HK$1,160)', 'pkg-duo', 'btn-duo')"
+            <div id="pkg-duo" onclick="selectPackage('duo', 'pkg-duo', 'btn-duo')"
                  class="p-[1.5px] rounded-2xl bg-gold-gradient relative shadow-[0_10px_40px_rgba(212,175,55,0.18)] hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
-                <div class="absolute -top-3.5 right-6 bg-black text-gold-400 border border-gold-500 px-4 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase z-20 shadow-[0_0_15px_rgba(212,175,55,0.3)] whitespace-nowrap">✨ 約會 / 閨密首選</div>
+                <div data-i18n="duo_badge" class="absolute -top-3.5 right-6 bg-black text-gold-400 border border-gold-500 px-4 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase z-20 shadow-[0_0_15px_rgba(212,175,55,0.3)] whitespace-nowrap">✨ 約會 / 閨密首選</div>
                 <div class="bg-dark-950 h-full p-8 rounded-[15px] flex flex-col relative overflow-hidden">
                     <div class="absolute top-0 right-0 w-36 h-36 bg-gold-500/10 rounded-full blur-3xl"></div>
-                    <h3 class="text-lg font-serif text-gold-400 mb-1 tracking-widest uppercase relative z-10">雙人同行 (Harmony Duo)</h3>
-                    <div class="text-3xl font-serif text-white mb-1 mt-2 tracking-wide relative z-10">HK$ 580 <span class="text-sm font-sans text-gray-500 font-light">/ 位</span></div>
-                    <p class="text-xs text-gray-400 mb-5 relative z-10">共 HK$ 1,160（每位現省 HK$20）</p>
+                    <h3 data-i18n="pkg2_title" class="text-lg font-serif text-gold-400 mb-1 tracking-widest uppercase relative z-10">雙人同行 (Harmony Duo)</h3>
+                    <div class="text-3xl font-serif text-white mb-1 mt-2 tracking-wide relative z-10">
+                        HK$ 580 <span data-i18n="per_pax" class="text-sm font-sans text-gray-500 font-light">/ 位</span>
+                    </div>
+                    <p data-i18n="pkg2_sub" class="text-xs text-gray-400 mb-5 relative z-10">共 HK$ 1,160（每位現省 HK$20）</p>
                     <ul class="text-gray-300 space-y-3 mb-6 flex-grow font-light text-sm tracking-wide relative z-10">
-                        <li class="flex items-start text-gold-300 font-medium"><span class="text-gold-500 mr-2">✦</span> 共包含 6 杯完整調酒 ＋ 兩份神秘專屬紀念禮品</li>
-                        <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> <span class="text-white font-medium">解鎖「二人共創特調」浪漫互動環節</span></li>
-                        <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> 包含所有單人體驗的真實吧檯實戰內容</li>
+                        <li class="flex items-start text-gold-300 font-medium"><span class="text-gold-500 mr-2">✦</span><span data-i18n="pkg2_li1">共包含 6 杯完整調酒 ＋ 兩份神秘專屬紀念禮品</span></li>
+                        <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span><span data-i18n="pkg2_li2" class="text-white font-medium">解鎖「二人共創特調」浪漫互動環節</span></li>
+                        <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span><span data-i18n="pkg2_li3">包含所有單人體驗的真實吧檯實戰內容</span></li>
                     </ul>
                     <div class="mt-4 relative z-10">
                         <button id="btn-duo" class="w-full px-6 py-4 bg-gold-gradient text-black font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 shadow-[0_5px_15px_rgba(212,175,55,0.3)] group-hover:brightness-110 pointer-events-none">
-                            選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2"></i>
+                            <span data-i18n="select_pkg_btn">選擇方案並查看日曆</span> <i class="fa-solid fa-arrow-down ml-2"></i>
                         </button>
                     </div>
                 </div>
@@ -331,23 +446,19 @@
         <!-- 3-Month Dynamic Interactive Calendar -->
         <div id="calendar-section" class="scroll-mt-20 pt-8 border-t border-white/10">
             <div class="text-center mb-8">
-                <h3 class="font-serif text-2xl md:text-3xl text-gold-400 mb-2 tracking-wide">預約日期表 (Availability)</h3>
-                <p class="text-gray-400 font-light tracking-wide text-sm">點選金色可預約日期，系統將自動為您生成 WhatsApp 預約表單</p>
-                <p class="text-gold-500/80 text-xs mt-2 tracking-widest">⚠️ 為準備新鮮材料與專屬紀念品，敬請提前預約保留席次</p>
+                <h3 data-i18n="cal_title" class="font-serif text-2xl md:text-3xl text-gold-400 mb-2 tracking-wide">預約日期表 (Availability)</h3>
+                <p data-i18n="cal_sub" class="text-gray-400 font-light tracking-wide text-sm">點選金色可預約日期，系統將自動為您生成 WhatsApp 預約表單</p>
+                <p data-i18n="cal_warn" class="text-gold-500/80 text-xs mt-2 tracking-widest">⚠️ 為準備新鮮材料與專屬神秘禮品，敬請提前預約保留席次</p>
             </div>
 
             <div class="glass-card p-4 sm:p-6 md:p-10 rounded-2xl border border-gold-500/25 bg-dark-900/85">
-                <!-- Dynamic Month Tabs -->
                 <div id="calendar-tabs" class="flex justify-center gap-4 sm:gap-8 border-b border-gray-800 mb-6"></div>
-
-                <!-- Dynamic Month Grids -->
                 <div id="calendar-grids" class="relative min-h-[280px]"></div>
 
-                <!-- Calendar Legend -->
                 <div class="flex flex-wrap justify-center gap-5 mt-6 pt-5 border-t border-white/10 text-xs text-gray-400">
-                    <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-gold-900/40 border border-gold-500 inline-block"></span> 可預約 (點擊開啟 WhatsApp)</span>
-                    <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-black/40 border border-gray-700 inline-block"></span> 休息日 / 已過期</span>
-                    <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-red-950/60 border border-red-700/60 inline-block"></span> 已滿額</span>
+                    <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-gold-900/40 border border-gold-500 inline-block"></span> <span data-i18n="leg_open">可預約 (點擊開啟 WhatsApp)</span></span>
+                    <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-black/40 border border-gray-700 inline-block"></span> <span data-i18n="leg_closed">休息日 / 已過期</span></span>
+                    <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-red-950/60 border border-red-700/60 inline-block"></span> <span data-i18n="leg_full">已滿額</span></span>
                 </div>
             </div>
         </div>
@@ -356,69 +467,69 @@
     <!-- FAQ Section -->
     <section class="py-16 md:py-24 px-5 max-w-4xl mx-auto relative z-10">
         <div class="text-center mb-12">
-            <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">Q & A</p>
-            <h2 class="font-serif text-3xl md:text-4xl text-white mb-3 tracking-wide">常見問題 (FAQ)</h2>
-            <p class="text-gray-400 font-light tracking-wide text-sm">預約前，歡迎了解本工坊的貼心安排</p>
+            <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">Q &amp; A</p>
+            <h2 data-i18n="faq_title" class="font-serif text-3xl md:text-4xl text-white mb-3 tracking-wide">常見問題 (FAQ)</h2>
+            <p data-i18n="faq_sub" class="text-gray-400 font-light tracking-wide text-sm">預約前，歡迎了解本工坊的貼心安排</p>
         </div>
 
         <div class="space-y-4">
             <details class="glass-card rounded-xl group">
                 <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
-                    <span>我只有一個人，可以報名嗎？</span>
+                    <span data-i18n="faq1_q">我只有一個人，可以報名嗎？</span>
                     <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
                 </summary>
-                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                <div data-i18n="faq1_a" class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
                     絕對歡迎！為了讓每一位想體驗調酒的客人都能隨時前來，我們的門檻極低，1 人即可開班。您將在真實營業的酒吧氛圍中，享受專屬您的調酒時光。
                 </div>
             </details>
 
             <details class="glass-card rounded-xl group">
                 <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
-                    <span>什麼是「真實吧檯實戰」？</span>
+                    <span data-i18n="faq2_q">什麼是「真實吧檯實戰」？</span>
                     <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
                 </summary>
-                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                <div data-i18n="faq2_a" class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
                     有別於一般封閉教室，我們的工作坊在酒吧營業期間進行。這代表您將沉浸在人聲與音樂的真實 Speakeasy 中，如果現場氣氛合適，甚至有機會親手將您調製的 Shot 送給現場其他顧客品嚐，體驗真正的調酒師日常。
                 </div>
             </details>
 
             <details class="glass-card rounded-xl group">
                 <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
-                    <span>工作坊使用什麼語言授課？</span>
+                    <span data-i18n="faq3_q">工作坊使用什麼語言授課？</span>
                     <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
                 </summary>
-                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                <div data-i18n="faq3_a" class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
                     支援廣東話、英文及普通話授課！預約時可於 WhatsApp 備註慣用語言，調酒師會配合您的語言節奏進行講解與互動。
                 </div>
             </details>
 
             <details class="glass-card rounded-xl group">
                 <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
-                    <span>不喝酒或酒量淺可以參加嗎？</span>
+                    <span data-i18n="faq4_q">不喝酒或酒量淺可以參加嗎？</span>
                     <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
                 </summary>
-                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                <div data-i18n="faq4_a" class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
                     完全可以！我們可依個人需求，為您客製調整酒精濃度，或提供無酒精 Mocktail 特調版本，同樣能體驗搖盪、調配與精美裝飾的樂趣（預約時註明即可）。
                 </div>
             </details>
 
             <details class="glass-card rounded-xl group">
                 <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
-                    <span>可以安排私人包場、生日派對或公司 Team Building 嗎？</span>
+                    <span data-i18n="faq5_q">可以安排私人包場、生日派對或公司 Team Building 嗎？</span>
                     <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
                 </summary>
-                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                <div data-i18n="faq5_a" class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
                     當然可以！工作坊每場最多可容納 10 人，非常適合朋友慶生、閨密聚會或小型企業 Team Building。如有包場、特殊時段或客製化需求，歡迎直接點擊右下角 WhatsApp 專人洽詢。
                 </div>
             </details>
 
             <details class="glass-card rounded-xl group">
                 <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
-                    <span>為什麼建議提前預約？</span>
+                    <span data-i18n="faq6_q">為什麼建議提前預約？</span>
                     <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
                 </summary>
-                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
-                    為了給您最完美的體驗，我們需要為每位學員提前準備新鮮的調酒食材與專屬的神秘紀念品（包含您的客製專屬邀請函），確保活動當日的流程與品質達到最高標準，因此強烈建議盡早預約保留席次。
+                <div data-i18n="faq6_a" class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                    為了給您最完美的體驗，我們需要為每位學員提前準備新鮮的調酒食材與專屬的神秘紀念品，確保活動當日的流程與品質達到最高標準，因此強烈建議盡早預約保留席次。
                 </div>
             </details>
         </div>
@@ -428,31 +539,39 @@
     <section class="py-16 px-5 max-w-5xl mx-auto relative z-10 border-t border-white/10">
         <div class="glass-card rounded-2xl p-7 md:p-10 grid md:grid-cols-12 gap-8 items-center">
             <div class="md:col-span-7 space-y-4">
-                <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif">Location & Access</p>
-                <h2 class="font-serif text-2xl md:text-3xl text-white tracking-wide">地點與交通指南</h2>
+                <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif">Location &amp; Access</p>
+                <h2 data-i18n="loc_title" class="font-serif text-2xl md:text-3xl text-white tracking-wide">地點與交通指南</h2>
                 <div class="space-y-3 text-sm text-gray-300 font-light">
                     <p class="flex items-start gap-3">
                         <i class="fa-solid fa-location-dot text-gold-500 mt-1"></i>
-                        <span><strong class="text-white font-medium">地址：</strong>尖沙咀棉登徑 7 號憙酒店 5 樓<br><span class="text-gray-400 text-xs">5/F, Xi Hotel, 7 Minden Avenue, Tsim Sha Tsui</span></span>
+                        <span data-i18n-html="loc_addr"><strong class="text-white font-medium">地址：</strong>尖沙咀棉登徑 7 號憙酒店 5 樓<br><span class="text-gray-400 text-xs">5/F, Xi Hotel, 7 Minden Avenue, Tsim Sha Tsui</span></span>
                     </p>
                     <p class="flex items-start gap-3">
                         <i class="fa-solid fa-train-subway text-gold-500 mt-1"></i>
-                        <span><strong class="text-white font-medium">港鐵指引：</strong>尖沙咀站 G 出口 / 尖東站 N1 或 K 出口，步行約 3–5 分鐘即達。</span>
+                        <span data-i18n-html="loc_mtr"><strong class="text-white font-medium">港鐵指引：</strong>尖沙咀站 G 出口 / 尖東站 N1 或 K 出口，步行約 3–5 分鐘即達。</span>
                     </p>
                     <p class="flex items-start gap-3">
                         <i class="fa-regular fa-clock text-gold-500 mt-1"></i>
-                        <span><strong class="text-white font-medium">工作坊時段：</strong>逢星期一至四、星期六 20:00 開始（需提前預約）</span>
+                        <span data-i18n-html="loc_hours"><strong class="text-white font-medium">工作坊時段：</strong>逢星期一至四、星期六 20:00 開始（需提前預約）</span>
                     </p>
                 </div>
             </div>
             <div class="md:col-span-5 flex flex-col gap-3">
                 <a href="https://maps.google.com/?q=Xi+Hotel+7+Minden+Avenue+Tsim+Sha+Tsui+Hong+Kong" target="_blank" rel="noopener noreferrer"
                    class="w-full py-4 px-6 rounded-xl bg-gold-gradient text-black font-bold text-sm tracking-widest uppercase text-center shadow-[0_5px_20px_rgba(212,175,55,0.3)] hover:brightness-110 transition-all">
-                    <i class="fa-solid fa-map-location-dot mr-2"></i> 打開 Google Maps 導航
+                    <i class="fa-solid fa-map-location-dot mr-2"></i>
+                    <span data-i18n="btn_maps">打開 Google Maps 導航</span>
+                </a>
+                <!-- ⚠️ 請把下面的「你的IG帳號」換成你們酒吧真實的 IG 帳號 -->
+                <a href="https://www.instagram.com/你的IG帳號/" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3.5 px-6 rounded-xl border border-white/25 text-white font-medium text-sm tracking-wider text-center hover:border-gold-400 hover:text-gold-300 transition-all">
+                    <i class="fa-brands fa-instagram mr-2 text-gold-400"></i>
+                    <span data-i18n="btn_ig">Instagram 官方主頁</span>
                 </a>
                 <a href="https://wa.me/85259628198" target="_blank" rel="noopener noreferrer"
                    class="w-full py-3.5 px-6 rounded-xl border border-gold-500/50 text-gold-400 font-medium text-sm tracking-wider text-center hover:bg-gold-500/10 transition-all">
-                    <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp 查詢 / 包場聯絡
+                    <i class="fa-brands fa-whatsapp mr-2"></i>
+                    <span data-i18n="btn_wa">WhatsApp 查詢 / 包場聯絡</span>
                 </a>
             </div>
         </div>
@@ -465,20 +584,20 @@
     <!-- 📱 手機版底部懸浮快速預約條 -->
     <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-black/90 backdrop-blur-lg border-t border-gold-500/30 px-4 py-3 flex items-center justify-between gap-3">
         <div class="text-left">
-            <p class="text-[11px] text-gold-400 font-bold tracking-wider">1 人即開班 · 含 3 杯調酒</p>
-            <p class="text-xs text-white font-serif">HK$ 580 起 / 位</p>
+            <p data-i18n="sticky_top" class="text-[11px] text-gold-400 font-bold tracking-wider">1 人即開班 · 含 3 杯調酒</p>
+            <p data-i18n="sticky_price" class="text-xs text-white font-serif">HK$ 580 起 / 位</p>
         </div>
         <button onclick="document.getElementById('booking-section').scrollIntoView({behavior: 'smooth'})"
                 class="px-5 py-2.5 rounded-full bg-gold-gradient text-black font-bold text-xs tracking-widest uppercase shadow-[0_0_15px_rgba(212,175,55,0.4)]">
-            立即選日期
+            <span data-i18n="sticky_btn">立即選日期</span>
         </button>
     </div>
 
     <!-- 💬 浮動 WhatsApp 按鈕 -->
     <div class="fixed bottom-20 md:bottom-8 right-5 md:right-8 z-50 flex flex-col items-end group">
-        <span class="mb-2 bg-dark-900 text-gold-400 text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg tracking-wide whitespace-nowrap border border-gold-500/30">WhatsApp 專人查詢</span>
+        <span data-i18n="wa_float" class="mb-2 bg-dark-900 text-gold-400 text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg tracking-wide whitespace-nowrap border border-gold-500/30">WhatsApp 專人查詢</span>
         <a href="https://wa.me/85259628198" target="_blank" rel="noopener noreferrer"
-           class="bg-[#25D366] text-white w-13 h-13 md:w-14 md:h-14 p-3 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.35)] hover:scale-110 transition-transform flex items-center justify-center relative">
+           class="bg-[#25D366] text-white w-12 h-12 md:w-14 md:h-14 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.35)] hover:scale-110 transition-transform flex items-center justify-center relative">
             <div class="absolute inset-0 rounded-full border-2 border-[#25D366] animate-ping opacity-70"></div>
             <i class="fa-brands fa-whatsapp text-2xl md:text-3xl relative z-10"></i>
         </a>
@@ -486,14 +605,17 @@
 
     <script>
         // ============================================================
-        // 🔧 日期席位手動設定區 (之後要調整某天狀態，只要在這裡加一行即可)
-        // 格式："YYYY-MM-DD": "狀態文字"
-        // 若設為 "已滿額"，該日期將自動鎖定不可點擊
+        // 🔧 日期席位手動設定區（可隨時依實際預約狀況增刪修改）
+        // 格式："YYYY-MM-DD": { zh: "中文狀態", en: "English status" }
+        // 若設為 full: true 或 zh: "已滿額"，該日期將自動鎖定不可點擊
         // ============================================================
         const seatOverrides = {
-            // 範例（取消前面的 // 即可啟用）：
-            // "2026-12-12": "餘 2 席",
-            // "2026-12-24": "已滿額",
+            "2026-12-12": { zh: "餘 3 席", en: "3 left" },
+            "2026-12-19": { zh: "餘 2 席", en: "2 left" },
+            "2026-12-24": { zh: "即將滿額", en: "Almost Full" },
+            "2026-12-26": { zh: "餘 4 席", en: "4 left" },
+            // 若某日已滿額，可寫：
+            // "2026-12-31": { zh: "已滿額", en: "Full", full: true },
         };
 
         // 偵測 KOL 推薦參數 (?ref=kol 或 ?ref=igreel)
@@ -501,52 +623,293 @@
         const refParam = (urlParams.get('ref') || '').toLowerCase();
         const isKolReferral = refParam === 'kol' || refParam === 'igreel' || urlParams.has('kol');
 
-        let userSelectedPackage = "";
+        let currentLang = 'zh';
+        let activeMonthIndex = 0;
+        let selectedPackageKey = ''; // '' | 'single' | 'duo'
+
+        const I18N = {
+            zh: {
+                kol_banner: "IG KOL 影片觀眾專享：經本連結預約，免費加贈神秘迎賓 Shot！",
+                hero_title: "一夜調酒師",
+                hero_badge: "破天荒門檻：1 人即可開班",
+                hero_desc: '拋開沉悶的單向教學，這是一場結合了經典技法與 <strong class="text-gold-300 font-medium">100% 真實吧檯實戰</strong> 的高級感官體驗。在專業調酒師一對一引導下，親手調配您的專屬微醺故事。',
+                hero_cta: "查看方案與立即預約",
+                pill_loc: "尖沙咀憙酒店 5F",
+                pill_time: "逢一至四、六 20:00",
+                pill_gift: "含 3 杯調酒＋神秘專屬禮物",
+                kol_live_tag: "現場直擊",
+                kol_watch_reel: "前往觀看 IG 原片",
+                follow_ig_link: "追蹤 Y O'Clock 官方 Instagram 看更多現場氛圍",
+                why_title: "不只是調酒課，體驗真正的一夜調酒師",
+                usp1_title: "100% 真實吧檯實戰",
+                usp1_desc: '工作坊進行期間，酒吧維持正常營業並對一般顧客開放。您將在人聲與微醺音樂的真實 Speakeasy 氛圍中學習！當氣氛熱烈時，<strong class="text-white font-medium">您甚至有機會親手為現場顧客調製專屬 Shot！</strong>體驗真正調酒師掌控全場的刺激與魅力。',
+                usp2_title: "期間限定：季刊主題制",
+                usp2_desc: '為保持每一次體驗的驚喜，我們<strong class="text-white font-medium">每三個月更換全新主題酒單</strong>（未來將陸續推出：便利店創意調酒、水果季、茶香季等）。首發前三個月回歸初心，為您扎實打下經典調酒基礎！',
+                usp2_badge: "本季限定：【經典之作 The Timeless Classics】",
+                journey_title: "極致感官旅程",
+                journey_sub: "完整沉浸式體驗，包含 3 杯完整調酒與專屬紀念環節，絕無冷場。",
+                journey_time: "20:00 開始（因應人數，時長保持彈性）",
+                journey_note: "* 即使只有 1 人預約，我們依然為您專屬開班 *",
+                part1_title: "迎賓特調與經典啟發",
+                part1_desc: "入座後開啟金邊邀請函，享用專屬 Welcome Drink。在輕鬆微醺的氣氛中探索經典調酒的歷史故事，為接下來的實作尋找創作靈感。",
+                part2_title: "經典技法實作",
+                part2_desc: "走進專業吧檯，由調酒師一對一指導。您將親自使用 Shaker（搖盪）或 Barspoon（攪拌），完成 Mojito、White Lady 或 Manhattan 等經典名作。",
+                part3_badge: "高潮環節",
+                part3_title: "專屬特調與神秘紀念",
+                part3_desc: "挑選 1 款基酒搭配手工糖漿，創作代表您的風味。情侶更可體驗「二人共創」。氣氛熱烈時更有機會親手為現場顧客調製 Shot！",
+                menu_preview_label: "本季精選口味方向 · 新手友善",
+                menu_preview_sub: "不會喝酒或喜歡清爽果香？調酒師會依您的口味現場客製調整。",
+                flavor_1: "清爽薄荷青檸",
+                flavor_2: "酸甜柑橘花香",
+                flavor_3: "濃厚成熟大人味",
+                flavor_4: "無酒精特調可選",
+                reviews_title: "學員真實微醺評價",
+                reviews_sub: "從一個人來放鬆，到情侶慶祝紀念日，聽聽他們在吧檯後的真實感受",
+                rev1_text: "「本來 1 個人報名有點緊張，結果吧檯氣氛超好超 chill！調酒師一對一教學很有耐心，最後氣氛 High 起來還真的讓我親手搖 Shot 給現場客人喝，超有成就感！」",
+                rev1_tag: "單人體驗",
+                rev2_text: "「跟男朋友週年紀念日來的！從一入座開始就充滿儀式感跟意想不到的小驚喜，兩個人一起調出屬於我們的特調超浪漫，拍照也超好看！」",
+                rev2_tag: "雙人同行",
+                rev3_text: "「完全零基礎也能輕鬆上手！我跟不太喝酒的朋友一起來，她直接客製無酒精 Mocktail 一樣超好喝。尖沙咀酒吧平時飲 3 杯都唔止呢個價，仲有神秘禮物帶走！」",
+                rev3_tag: "閨密聚會",
+                booking_title: "預約工坊 (Booking)",
+                booking_sub: '請先點選方案，再於下方日曆選擇日期。<strong class="text-gold-400">1 人即可預約開班！每晚最多僅接待 10 位。</strong>',
+                booking_scarcity: "🔥 精品小班制教學，週五／六前夕及節日席次最快滿額",
+                kol_booking_badge: "已套用 IG KOL 專屬禮遇：預約自動加贈迎賓 Shot",
+                pkg1_title: "單人體驗 (Standard)",
+                per_pax: "/ 位",
+                pkg1_li1: "包含 3 杯完整調酒（單點價值超過 HK$450）",
+                pkg1_li2: "完整吧檯實戰場地及調酒師一對一指導",
+                pkg1_li3: "精選調配：1 款基酒搭配 2-3 款手工糖漿",
+                pkg1_li4: "獲贈「神秘專屬紀念禮品」",
+                duo_badge: "✨ 約會 / 閨密首選",
+                pkg2_title: "雙人同行 (Harmony Duo)",
+                pkg2_sub: "共 HK$ 1,160（每位現省 HK$20）",
+                pkg2_li1: "共包含 6 杯完整調酒 ＋ 兩份神秘專屬紀念禮品",
+                pkg2_li2: "解鎖「二人共創特調」浪漫互動環節",
+                pkg2_li3: "包含所有單人體驗的真實吧檯實戰內容",
+                select_pkg_btn: "選擇方案並查看日曆",
+                selected_pkg_btn: "✅ 已選擇！請點擊下方日期",
+                cal_title: "預約日期表 (Availability)",
+                cal_sub: "點選金色可預約日期，系統將自動為您生成 WhatsApp 預約表單",
+                cal_warn: "⚠️ 為準備新鮮材料與專屬神秘禮品，敬請提前預約保留席次",
+                leg_open: "可預約 (點擊開啟 WhatsApp)",
+                leg_closed: "休息日 / 已過期",
+                leg_full: "已滿額",
+                faq_title: "常見問題 (FAQ)",
+                faq_sub: "預約前，歡迎了解本工坊的貼心安排",
+                faq1_q: "我只有一個人，可以報名嗎？",
+                faq1_a: "絕對歡迎！為了讓每一位想體驗調酒的客人都能隨時前來，我們的門檻極低，1 人即可開班。您將在真實營業的酒吧氛圍中，享受專屬您的調酒時光。",
+                faq2_q: "什麼是「真實吧檯實戰」？",
+                faq2_a: "有別於一般封閉教室，我們的工作坊在酒吧營業期間進行。這代表您將沉浸在人聲與音樂的真實 Speakeasy 中，如果現場氣氛合適，甚至有機會親手將您調製的 Shot 送給現場其他顧客品嚐，體驗真正的調酒師日常。",
+                faq3_q: "工作坊使用什麼語言授課？",
+                faq3_a: "支援廣東話、英文及普通話授課！預約時可於 WhatsApp 備註慣用語言，調酒師會配合您的語言節奏進行講解與互動。",
+                faq4_q: "不喝酒或酒量淺可以參加嗎？",
+                faq4_a: "完全可以！我們可依個人需求，為您客製調整酒精濃度，或提供無酒精 Mocktail 特調版本，同樣能體驗搖盪、調配與精美裝飾的樂趣（預約時註明即可）。",
+                faq5_q: "可以安排私人包場、生日派對或公司 Team Building 嗎？",
+                faq5_a: "當然可以！工作坊每場最多可容納 10 人，非常適合朋友慶生、閨密聚會或小型企業 Team Building。如有包場、特殊時段或客製化需求，歡迎直接點擊右下角 WhatsApp 專人洽詢。",
+                faq6_q: "為什麼建議提前預約？",
+                faq6_a: "為了給您最完美的體驗，我們需要為每位學員提前準備新鮮的調酒食材與專屬的神秘紀念品，確保活動當日的流程與品質達到最高標準，因此強烈建議盡早預約保留席次。",
+                loc_title: "地點與交通指南",
+                loc_addr: '<strong class="text-white font-medium">地址：</strong>尖沙咀棉登徑 7 號憙酒店 5 樓<br><span class="text-gray-400 text-xs">5/F, Xi Hotel, 7 Minden Avenue, Tsim Sha Tsui</span>',
+                loc_mtr: '<strong class="text-white font-medium">港鐵指引：</strong>尖沙咀站 G 出口 / 尖東站 N1 或 K 出口，步行約 3–5 分鐘即達。',
+                loc_hours: '<strong class="text-white font-medium">工作坊時段：</strong>逢星期一至四、星期六 20:00 開始（需提前預約）',
+                btn_maps: "打開 Google Maps 導航",
+                btn_ig: "Instagram 官方主頁",
+                btn_wa: "WhatsApp 查詢 / 包場聯絡",
+                sticky_top: "1 人即開班 · 含 3 杯調酒",
+                sticky_price: "HK$ 580 起 / 位",
+                sticky_btn: "立即選日期",
+                wa_float: "WhatsApp 專人查詢"
+            },
+            en: {
+                kol_banner: "IG KOL Viewer Perk: Book via this link for a complimentary Welcome Shot!",
+                hero_title: "Bartender for a Night",
+                hero_badge: "No Minimum Group: Starts with Just 1 Guest",
+                hero_desc: 'Skip the boring classroom lectures. Step behind a <strong class="text-gold-300 font-medium">100% live speakeasy bar</strong> for an intimate, hands-on mixology journey guided 1-on-1 by our bartenders.',
+                hero_cta: "View Packages & Book Now",
+                pill_loc: "5/F, Xi Hotel, TST",
+                pill_time: "Mon–Thu & Sat 20:00",
+                pill_gift: "3 Cocktails + Mystery Gift",
+                kol_live_tag: "Live Bar Vibes",
+                kol_watch_reel: "Watch Original IG Reel",
+                follow_ig_link: "Follow Y O'Clock Official Instagram for More Vibes",
+                why_title: "More Than a Class — Step Into a Real Speakeasy Bar",
+                usp1_title: "100% Live Bar Experience",
+                usp1_desc: 'Our workshop runs during live evening service while the bar is open to real guests. You will learn amidst authentic music and speakeasy buzz—and when the vibe is right, <strong class="text-white font-medium">you may even shake and serve custom shots to real bar guests!</strong>',
+                usp2_title: "Seasonal Curated Menu",
+                usp2_desc: 'To keep every visit fresh, we <strong class="text-white font-medium">refresh our cocktail theme every 3 months</strong> (upcoming themes: Convenience Store Hacks, Fruit Season, Tea Infusion). Our inaugural quarter celebrates timeless foundational classics.',
+                usp2_badge: "Current Season: 【The Timeless Classics】",
+                journey_title: "The Sensory Journey",
+                journey_sub: "A full immersive experience including 3 full-sized cocktails and exclusive surprises.",
+                journey_time: "Starts at 20:00 (Flexible duration based on group size)",
+                journey_note: "* Even for a solo booking of 1 guest, we open a dedicated session for you *",
+                part1_title: "Welcome Drink & Classic Inspiration",
+                part1_desc: "Unseal your gold-trimmed invitation card upon arrival and enjoy a bespoke Welcome Drink while exploring the stories behind iconic cocktails.",
+                part2_title: "Classic Techniques Behind the Bar",
+                part2_desc: "Step behind the bar with 1-on-1 bartender guidance. Master the Shaker or Barspoon to craft classics like a Mojito, White Lady, or Manhattan.",
+                part3_badge: "Highlight",
+                part3_title: "Signature Creation & Mystery Keepsake",
+                part3_desc: "Pair your chosen base spirit with artisanal syrups to craft your own signature cocktail. Couples can unlock the 'Co-Creation' ritual—and even pour shots for the bar!",
+                menu_preview_label: "Seasonal Flavor Profiles · Beginner Friendly",
+                menu_preview_sub: "Not a heavy drinker or prefer fruity notes? We tailor every pour to your palate.",
+                flavor_1: "Crisp Mint & Lime",
+                flavor_2: "Bright Citrus & Floral",
+                flavor_3: "Bold Spirit-Forward",
+                flavor_4: "Zero-Proof Mocktails Available",
+                reviews_title: "What Our Guests Say",
+                reviews_sub: "From solo adventurers to anniversary couples—hear how it feels behind the bar",
+                rev1_text: '"I was nervous booking alone at first, but the vibe was super chill! Our bartender guided me 1-on-1 and even let me shake a round of shots for guests in the bar!"',
+                rev1_tag: "Solo Experience",
+                rev2_text: '"Came here for our anniversary! Everything from the welcome surprises to the table vibe felt so thoughtful, and making a signature cocktail together was super romantic."',
+                rev2_tag: "Harmony Duo",
+                rev3_text: '"Zero experience needed! My friend doesn’t drink alcohol and got delicious Mocktails instead. Three drinks in TST usually cost way more than HK$600 alone!"',
+                rev3_tag: "Friends Night Out",
+                booking_title: "Booking & Packages",
+                booking_sub: 'Select a package below, then pick an available date. <strong class="text-gold-400">Minimum 1 guest! Capped at 10 guests nightly.</strong>',
+                booking_scarcity: "🔥 Intimate small-group format — Fridays/Saturdays & holiday evenings fill fastest",
+                kol_booking_badge: "IG KOL Perk Applied: Complimentary Welcome Shot Included",
+                pkg1_title: "Standard (Solo)",
+                per_pax: "/ guest",
+                pkg1_li1: "Includes 3 full-sized cocktails (Over HK$450 bar value)",
+                pkg1_li2: "Live speakeasy bar access & 1-on-1 bartender coaching",
+                pkg1_li3: "Curated pairing: 1 base spirit + 2–3 artisanal syrups",
+                pkg1_li4: "Includes an Exclusive Mystery Keepsake Gift",
+                duo_badge: "✨ Date / Besties Pick",
+                pkg2_title: "Harmony Duo (2 Guests)",
+                pkg2_sub: "HK$ 1,160 total (Save HK$20 per guest)",
+                pkg2_li1: "6 full-sized cocktails + 2 Exclusive Mystery Keepsake Gifts",
+                pkg2_li2: "Unlock the interactive 'Duo Co-Creation Cocktail' session",
+                pkg2_li3: "Includes the full live behind-the-bar workshop experience",
+                select_pkg_btn: "Select Package & View Dates",
+                selected_pkg_btn: "✅ Selected! Pick a Date Below",
+                cal_title: "Availability Calendar",
+                cal_sub: "Tap any gold date to generate your pre-filled WhatsApp booking message",
+                cal_warn: "⚠️ Advance booking is required to prepare fresh ingredients & exclusive mystery gifts",
+                leg_open: "Available (Tap for WhatsApp)",
+                leg_closed: "Closed / Past",
+                leg_full: "Sold Out",
+                faq_title: "Frequently Asked Questions",
+                faq_sub: "Everything you need to know before stepping behind the bar",
+                faq1_q: "Can I join by myself (1 person)?",
+                faq1_a: "Yes! Our workshop starts with just 1 guest. You'll enjoy 1-on-1 guidance inside our live speakeasy atmosphere without needing to wait for a group to form.",
+                faq2_q: "What is the '100% Live Bar Experience'?",
+                faq2_a: "Instead of a sterile classroom, our workshop takes place during live bar hours. When the energy is right, you may even pour and serve a round of shots to real customers in the bar!",
+                faq3_q: "What languages are supported?",
+                faq3_a: "Sessions are conducted in Cantonese, English, or Mandarin! Simply let us know your preferred language in the WhatsApp booking message.",
+                faq4_q: "What if I don't drink alcohol or have low tolerance?",
+                faq4_a: "No problem at all! We gladly adjust alcohol strength or craft 100% zero-proof Mocktails so everyone can enjoy shaking, mixing, and garnishing.",
+                faq5_q: "Do you host private birthdays or corporate team building?",
+                faq5_a: "Yes! We accommodate up to 10 guests per session—ideal for birthdays, hen nights, or boutique team-building events. Message us on WhatsApp for custom arrangements.",
+                faq6_q: "Why should I book in advance?",
+                faq6_a: "We prepare fresh garnishes, specialty syrups, and exclusive mystery keepsakes for every guest in advance to ensure the highest experience quality.",
+                loc_title: "Location & Access",
+                loc_addr: '<strong class="text-white font-medium">Address:</strong> 5/F, Xi Hotel, 7 Minden Avenue, Tsim Sha Tsui<br><span class="text-gray-400 text-xs">尖沙咀棉登徑 7 號憙酒店 5 樓</span>',
+                loc_mtr: '<strong class="text-white font-medium">MTR:</strong> 3–5 mins walk from Tsim Sha Tsui Exit G or East TST Exit N1 / K.',
+                loc_hours: '<strong class="text-white font-medium">Workshop Hours:</strong> Mon–Thu & Sat at 20:00 (By reservation)',
+                btn_maps: "Open Google Maps",
+                btn_ig: "Official Instagram",
+                btn_wa: "WhatsApp / Private Event Inquiry",
+                sticky_top: "1 Guest Minimum · 3 Cocktails",
+                sticky_price: "From HK$ 580 / guest",
+                sticky_btn: "Pick a Date",
+                wa_float: "Chat on WhatsApp"
+            }
+        };
 
         document.addEventListener('DOMContentLoaded', () => {
             if (isKolReferral) {
                 document.getElementById('kol-vip-banner')?.classList.remove('hidden');
                 document.getElementById('kol-booking-badge')?.classList.remove('hidden');
+                const langWrap = document.getElementById('lang-switcher-wrap');
+                if (langWrap) {
+                    langWrap.classList.remove('top-4');
+                    langWrap.classList.add('top-12');
+                }
             }
             renderDynamicCalendar();
         });
 
-        function toggleKolSound() {
+        function toggleLanguage() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            document.documentElement.lang = currentLang === 'zh' ? 'zh-HK' : 'en';
+            document.getElementById('lang-btn-label').textContent = currentLang === 'zh' ? 'EN' : '繁中';
+
+            const dict = I18N[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key] !== undefined) el.innerHTML = dict[key];
+            });
+
+            updateSoundButtonUI();
+            updatePackageButtonText();
+            renderDynamicCalendar();
+        }
+
+        function updateSoundButtonUI() {
             const video = document.getElementById('kol-showcase-video');
             const icon = document.getElementById('kol-sound-icon');
             const text = document.getElementById('kol-sound-text');
-            if (!video) return;
+            const dot = document.getElementById('kol-sound-dot');
+            if (!video || !text) return;
 
-            video.muted = !video.muted;
             if (video.muted) {
                 icon.className = 'fa-solid fa-volume-xmark';
-                text.textContent = '開啟聲音';
+                text.textContent = currentLang === 'zh' ? '開啟聲音' : 'Tap for Sound';
+                if (dot) dot.classList.remove('hidden');
             } else {
-                icon.className = 'fa-solid fa-volume-high text-gold-400';
-                text.textContent = '聲音已開啟';
-                video.play().catch(() => {});
+                icon.className = 'fa-solid fa-volume-high';
+                text.textContent = currentLang === 'zh' ? '聲音已開啟' : 'Sound On';
+                if (dot) dot.classList.add('hidden');
             }
         }
 
-        function selectPackage(pkgName, cardId, btnId) {
-            userSelectedPackage = pkgName;
+        function toggleKolSound() {
+            const video = document.getElementById('kol-showcase-video');
+            if (!video) return;
+            video.muted = !video.muted;
+            if (!video.muted) {
+                video.play().catch(() => {});
+            }
+            updateSoundButtonUI();
+        }
+
+        function updatePackageButtonText() {
+            const dict = I18N[currentLang];
+            const btnSingle = document.getElementById('btn-single');
+            const btnDuo = document.getElementById('btn-duo');
+
+            if (selectedPackageKey === 'single') {
+                btnSingle.innerHTML = dict.selected_pkg_btn;
+                btnDuo.innerHTML = `${dict.select_pkg_btn} <i class="fa-solid fa-arrow-down ml-2"></i>`;
+            } else if (selectedPackageKey === 'duo') {
+                btnDuo.innerHTML = dict.selected_pkg_btn;
+                btnSingle.innerHTML = `${dict.select_pkg_btn} <i class="fa-solid fa-arrow-down ml-2"></i>`;
+            } else {
+                btnSingle.innerHTML = `${dict.select_pkg_btn} <i class="fa-solid fa-arrow-down ml-2"></i>`;
+                btnDuo.innerHTML = `${dict.select_pkg_btn} <i class="fa-solid fa-arrow-down ml-2"></i>`;
+            }
+        }
+
+        function selectPackage(pkgKey, cardId, btnId) {
+            selectedPackageKey = pkgKey;
 
             document.getElementById('pkg-single').classList.remove('ring-2', 'ring-gold-500', 'bg-gold-500/10');
             document.getElementById('pkg-duo').classList.remove('ring-2', 'ring-gold-500');
 
-            document.getElementById('btn-single').innerHTML = '選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2"></i>';
             document.getElementById('btn-single').className = 'w-full px-6 py-4 border border-gold-500 text-gold-400 font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 group-hover:bg-gold-500 group-hover:text-black pointer-events-none';
-
-            document.getElementById('btn-duo').innerHTML = '選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2"></i>';
             document.getElementById('btn-duo').className = 'w-full px-6 py-4 bg-gold-gradient text-black font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 shadow-[0_5px_15px_rgba(212,175,55,0.3)] group-hover:brightness-110 pointer-events-none';
 
             document.getElementById(cardId).classList.add('ring-2', 'ring-gold-500');
             if (cardId === 'pkg-single') document.getElementById(cardId).classList.add('bg-gold-500/10');
 
             const activeBtn = document.getElementById(btnId);
-            activeBtn.innerHTML = '✅ 已選擇！請點擊下方日期';
             activeBtn.className = 'w-full px-6 py-4 bg-white text-black font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 pointer-events-none shadow-[0_0_20px_rgba(255,255,255,0.25)]';
 
+            updatePackageButtonText();
             document.getElementById('calendar-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
@@ -558,6 +921,7 @@
             const now = new Date();
             const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
             const weekdaysZh = ['日', '一', '二', '三', '四', '五', '六'];
+            const weekdaysEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
             const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
             tabsContainer.innerHTML = '';
@@ -568,24 +932,24 @@
                 const year = target.getFullYear();
                 const month = target.getMonth();
                 const monthNum = month + 1;
-                const tabLabel = `${year !== now.getFullYear() ? year + '年' : ''}${monthNum} 月 (${monthsEn[month]})`;
 
-                // 建立月份 Tab
+                const tabLabel = currentLang === 'zh'
+                    ? `${year !== now.getFullYear() ? year + '年' : ''}${monthNum} 月 (${monthsEn[month]})`
+                    : `${monthsEn[month]} ${year}`;
+
                 const tabBtn = document.createElement('button');
                 tabBtn.id = `dyn-tab-${m}`;
                 tabBtn.className = `dyn-month-tab pb-3 font-serif text-base sm:text-xl tracking-wider transition-colors border-b-2 ${
-                    m === 0 ? 'text-gold-400 border-gold-500' : 'text-gray-500 border-transparent hover:text-gold-300'
+                    m === activeMonthIndex ? 'text-gold-400 border-gold-500' : 'text-gray-500 border-transparent hover:text-gold-300'
                 }`;
                 tabBtn.textContent = tabLabel;
                 tabBtn.onclick = () => showDynamicMonth(m);
                 tabsContainer.appendChild(tabBtn);
 
-                // 建立月份 Grid 容器
                 const gridWrap = document.createElement('div');
                 gridWrap.id = `dyn-month-${m}`;
-                gridWrap.className = `dyn-month-grid ${m === 0 ? '' : 'hidden'}`;
+                gridWrap.className = `dyn-month-grid ${m === activeMonthIndex ? '' : 'hidden'}`;
 
-                // 星期表頭
                 const headerHtml = `
                     <div class="grid grid-cols-7 gap-1 md:gap-3 text-center mb-3">
                         <div class="text-gray-500 text-[10px] md:text-xs tracking-widest uppercase font-medium">Sun</div>
@@ -612,30 +976,37 @@
                     const isoKey = `${year}-${String(monthNum).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                     const isPast = cellDate < todayStart;
                     const isOpenDay = [1, 2, 3, 4, 6].includes(dow);
-                    const overrideText = seatOverrides[isoKey];
-                    const isFull = overrideText === '已滿額';
+                    const overrideObj = seatOverrides[isoKey];
+                    const isFull = overrideObj && (overrideObj.full === true || overrideObj.zh === '已滿額');
 
                     if (isPast) {
+                        const label = currentLang === 'zh' ? '已過期' : 'Past';
                         cellsHtml += `
                             <div class="p-1 py-2 md:p-3 rounded-lg border border-gray-900 bg-black/30 text-gray-700 flex flex-col items-center justify-center cursor-not-allowed">
                                 <span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-40">${d}</span>
-                                <span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-700 leading-none">已過期</span>
+                                <span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-700 leading-none">${label}</span>
                             </div>`;
                     } else if (!isOpenDay) {
+                        const label = currentLang === 'zh' ? '休息日' : 'Closed';
                         cellsHtml += `
                             <div class="p-1 py-2 md:p-3 rounded-lg border border-gray-800/40 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed">
                                 <span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">${d}</span>
-                                <span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 leading-none">休息日</span>
+                                <span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 leading-none">${label}</span>
                             </div>`;
                     } else if (isFull) {
+                        const label = currentLang === 'zh' ? (overrideObj.zh || '已滿額') : (overrideObj.en || 'Full');
                         cellsHtml += `
                             <div class="p-1 py-2 md:p-3 rounded-lg border border-red-900/40 bg-red-950/25 text-red-400/70 flex flex-col items-center justify-center cursor-not-allowed">
                                 <span class="font-bold text-sm md:text-lg leading-none mb-1">${d}</span>
-                                <span class="text-[8px] md:text-[10px] whitespace-nowrap leading-none">已滿額</span>
+                                <span class="text-[8px] md:text-[10px] whitespace-nowrap leading-none">${label}</span>
                             </div>`;
                     } else {
-                        const statusLabel = overrideText || '餘 10 席';
-                        const dateLabel = `${year}年${monthNum}月${d}日 (${weekdaysZh[dow]})`;
+                        const statusLabel = overrideObj
+                            ? (currentLang === 'zh' ? overrideObj.zh : overrideObj.en)
+                            : (currentLang === 'zh' ? '餘 10 席' : '10 left');
+                        const dateLabel = currentLang === 'zh'
+                            ? `${year}年${monthNum}月${d}日 (${weekdaysZh[dow]})`
+                            : `${monthsEn[month]} ${d}, ${year} (${weekdaysEn[dow]})`;
                         cellsHtml += `
                             <button onclick="openWhatsAppBooking('${dateLabel}', '20:00')"
                                     class="p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-500 hover:text-black hover:scale-105 transition-all shadow-[0_0_12px_rgba(212,175,55,0.12)] flex flex-col items-center justify-center group">
@@ -652,6 +1023,7 @@
         }
 
         function showDynamicMonth(index) {
+            activeMonthIndex = index;
             document.querySelectorAll('.dyn-month-grid').forEach(el => el.classList.add('hidden'));
             document.getElementById(`dyn-month-${index}`)?.classList.remove('hidden');
 
@@ -669,10 +1041,39 @@
 
         function openWhatsAppBooking(dateStr, timeStr) {
             const phone = "85259628198";
-            const finalPackageStr = userSelectedPackage !== "" ? userSelectedPackage : "單人體驗($600) / 雙人同行($1,160) (請註明)";
-            const kolLine = isKolReferral ? "\n📌 來源：IG KOL 影片推薦（專享迎賓 Shot）" : "";
+            let text = "";
 
-            const text = `【Y O'Clock 調酒工作坊 - 預約登記表】
+            if (currentLang === 'en') {
+                const pkgLabel = selectedPackageKey === 'single'
+                    ? "Standard Solo (HK$600 / guest)"
+                    : selectedPackageKey === 'duo'
+                    ? "Harmony Duo (HK$1,160 / 2 guests)"
+                    : "Standard ($600) / Harmony Duo ($1,160) (Please specify)";
+                const kolLine = isKolReferral ? "\n📌 Source: IG KOL Reel (Complimentary Welcome Shot)" : "";
+
+                text = `【Y O'Clock Mixology Workshop - Booking Form】
+Hi, I would like to book:
+
+🗓 Date: ${dateStr}
+⏰ Session: ${timeStr}
+
+👥 Number of Guests: ____ (1–10)
+👤 Guest Name: ________
+🥂 Package: ${pkgLabel}
+🗣️ Preferred Language: English / Cantonese / Mandarin
+🎂 Special Occasion (Birthday / Anniversary): None / Yes (Please specify)
+⚠️ Allergies / Zero-Proof Mocktail Request: None / Yes${kolLine}
+
+*(Please fill in the details above and send so we can prepare your fresh ingredients and exclusive mystery gifts!)*`;
+            } else {
+                const pkgLabel = selectedPackageKey === 'single'
+                    ? "單人體驗 (HK$600)"
+                    : selectedPackageKey === 'duo'
+                    ? "雙人同行 (HK$1,160)"
+                    : "單人體驗($600) / 雙人同行($1,160) (請註明)";
+                const kolLine = isKolReferral ? "\n📌 來源：IG KOL 影片推薦（專享迎賓 Shot）" : "";
+
+                text = `【Y O'Clock 調酒工作坊 - 預約登記表】
 你好，我想預約：
 
 🗓 日期：${dateStr}
@@ -680,11 +1081,13 @@
 
 👥 預約人數：____ 位 (1-10人)
 👤 代表姓名：________
-🥂 選擇方案：${finalPackageStr}
+🥂 選擇方案：${pkgLabel}
 🗣️ 慣用語言：廣東話 / 英文 / 普通話
+🎂 慶生／紀念日特別備註：無 / 有(請註明)
 ⚠️ 過敏/無酒精 Mocktail 需求：無 / 有(請註明)${kolLine}
 
-*(為準備您的專屬禮品、邀請函與材料，請填寫上方資料後發送，我們將盡快確認。)*`;
+*(為準備您的專屬神秘禮品與新鮮材料，請填寫上方資料後發送，我們將盡快確認。)*`;
+            }
 
             const encodedText = encodeURIComponent(text);
             window.open(`https://wa.me/${phone}?text=${encodedText}`, '_blank');
