@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- 🌟 SEO 核心設定 -->
-    <meta name="description" content="香港尖沙咀 Y O'Clock 隱世地下酒吧呈獻：沉浸式調酒工作坊。1人即開班，親手調配專屬雞尾酒，體驗真實吧檯實戰！">
+    <meta name="description" content="香港尖沙咀 Y O'Clock 隱世地下酒吧呈獻：沉浸式調酒工作坊。1人即開班，包含3杯完整調酒，體驗100%真實吧檯實戰！">
     <meta name="keywords" content="cocktail workshop, 調酒工作坊, 調酒班, 香港調酒班, 尖沙咀好去處, Y O'Clock, speakeasy">
     <meta name="author" content="Y O'Clock">
-    
+
     <!-- 📱 社群分享預覽設定 -->
     <meta property="og:title" content="Y O'Clock | 一夜調酒師 Cocktail Workshop">
     <meta property="og:description" content="1人即開班！推開隱世大門，走進專屬於您的微醺工坊。親手搖盪經典，體驗真實吧檯實戰。">
@@ -16,12 +16,12 @@
     <meta property="og:url" content="https://yoclock-cocktailworkshop.com">
     <meta property="og:type" content="website">
 
-    <!-- 🌐 網站分頁小圖示 (Favicon) - 確保透明背景 -->
+    <!-- 🌐 網站分頁小圖示 (Favicon) -->
     <link rel="icon" type="image/png" href="logo.png?v=2">
 
     <title>Y O'Clock | 沉浸式調酒工作坊 Mixology Workshop</title>
-    
-    <!-- Google Analytics 追蹤碼 (請替換 G-XXXXXXXXXX) -->
+
+    <!-- Google Analytics 追蹤碼 (之後請將兩處 G-XXXXXXXXXX 替換為您的真實 GA4 評估 ID) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -35,510 +35,643 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { 
+                    colors: {
                         gold: { 300: '#F3E5AB', 400: '#E5C07B', 500: '#D4AF37', 600: '#AA771C' },
                         dark: { 800: '#1A1A1A', 900: '#0A0A0A', 950: '#050505' },
                     },
-                    fontFamily: { sans: ['"Noto Serif TC"', 'sans-serif'], serif: ['"Cormorant Garamond"', 'serif'], },
+                    fontFamily: { sans: ['"Noto Serif TC"', 'sans-serif'], serif: ['"Cormorant Garamond"', 'serif'] },
                     backgroundImage: {
-                        'gold-gradient': 'linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C)',
+                        'gold-gradient': 'linear-gradient(135deg, #BF953F 0%, #FCF6BA 30%, #B38728 60%, #FBF5B7 85%, #AA771C 100%)',
                     }
                 }
             }
         }
     </script>
-    
+
     <style>
         body { background-color: #050505; color: #E0E0E0; overflow-x: hidden; }
-        .text-gradient-gold { background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .glass-card { background: rgba(15, 15, 15, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(212, 175, 55, 0.15); transition: all 0.5s ease; }
-        .glass-card:hover { border-color: rgba(212, 175, 55, 0.5); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1); }
+        .text-gradient-gold {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(15, 15, 15, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.16);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.55);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.12);
+        }
         details > summary { list-style: none; }
         details > summary::-webkit-details-marker { display: none; }
         ::selection { background-color: #D4AF37; color: #000; }
-        
-        /* 時間軸特效 */
-        .timeline-dot::before {
-            content: ''; position: absolute; left: -25px; top: 6px; width: 12px; height: 12px;
-            background: #D4AF37; border-radius: 50%; box-shadow: 0 0 15px rgba(212,175,55,0.6);
-            z-index: 10;
-        }
-        @media (min-width: 768px) {
-            .timeline-dot::before { left: -31px; }
-        }
     </style>
 </head>
-<body class="font-sans antialiased">
+<body class="font-sans antialiased pb-20 md:pb-0">
 
-    <!-- Hero Section -->
-    <header class="relative min-h-[100dvh] flex items-center justify-center text-center px-6 z-10 overflow-hidden bg-black">
+    <!-- 🎁 KOL 專屬 VIP 頂部提示條 (網址帶 ?ref=kol 時自動顯示) -->
+    <div id="kol-vip-banner" class="hidden fixed top-0 left-0 right-0 z-50 bg-gold-gradient text-black py-2.5 px-4 text-center text-xs md:text-sm font-bold tracking-wider shadow-[0_4px_20px_rgba(212,175,55,0.45)]">
+        <i class="fa-solid fa-crown mr-1.5"></i> IG KOL 影片觀眾專享：經本連結預約，免費加贈神秘迎賓 Shot！
+    </div>
+
+    <!-- Hero Section (動態現場影片背景) -->
+    <header class="relative min-h-[100dvh] flex items-center justify-center text-center px-5 z-10 overflow-hidden bg-black pt-10 pb-16">
         <div class="absolute inset-0 z-0">
-            <!-- 恢復你原本的高質感背景圖片 -->
-            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Premium Speakeasy Bar" class="w-full h-full object-cover object-center opacity-40 mix-blend-lighten" />
-            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-dark-900/80 to-dark-950"></div>
+            <!-- 自動靜音循環播放 KOL 現場影片，並保留未載入時的背景圖片 -->
+            <video autoplay muted loop playsinline
+                   poster="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1800&q=80"
+                   class="w-full h-full object-cover object-center opacity-45">
+                <source src="assets/kol-preview.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-dark-900/75 to-dark-950"></div>
         </div>
 
-        <div class="max-w-5xl z-10 space-y-8 mt-12 flex flex-col items-center">
-            
-            <div class="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-gold-500/30 bg-black/80 backdrop-blur-md mb-2 shadow-[0_0_15px_rgba(212,175,55,0.15)]">
+        <div class="max-w-5xl z-10 space-y-6 md:space-y-8 flex flex-col items-center">
+            <div class="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-gold-500/35 bg-black/80 backdrop-blur-md shadow-[0_0_20px_rgba(212,175,55,0.18)]">
                 <i class="fa-solid fa-martini-glass text-gold-500 text-xs"></i>
                 <p class="text-gold-400 tracking-[0.3em] text-xs uppercase font-medium">Y O'Clock Speakeasy</p>
             </div>
-            
+
             <h1 class="font-serif text-5xl md:text-7xl lg:text-[5.5rem] text-white leading-[1.1] font-bold tracking-wider drop-shadow-2xl">
                 一夜調酒師 <br>
-                <span class="text-gradient-gold text-4xl md:text-6xl mt-6 block font-medium tracking-[0.15em] uppercase">Mixology Workshop</span>
+                <span class="text-gradient-gold text-3xl sm:text-4xl md:text-6xl mt-4 md:mt-6 block font-medium tracking-[0.15em] uppercase">Mixology Workshop</span>
             </h1>
-            
+
             <!-- 強調 1 人即可開班 -->
-            <div class="mt-4 animate-bounce">
-                <span class="inline-flex items-center justify-center px-6 py-2 border border-gold-500 bg-gold-500/20 text-white font-bold tracking-widest text-sm rounded-full shadow-[0_0_20px_rgba(212,175,55,0.4)]">
-                    <i class="fa-solid fa-user-check text-gold-500 mr-2"></i> 破天荒門檻：1 人即可開班
+            <div class="pt-1">
+                <span class="inline-flex items-center justify-center px-6 py-2 border border-gold-500 bg-gold-500/20 text-white font-bold tracking-widest text-xs md:text-sm rounded-full shadow-[0_0_25px_rgba(212,175,55,0.35)]">
+                    <i class="fa-solid fa-user-check text-gold-400 mr-2"></i> 破天荒門檻：1 人即可開班
                 </span>
             </div>
 
-            <p class="text-base md:text-lg text-gray-300 max-w-2xl mx-auto leading-loose font-light tracking-wider mt-4 shadow-black drop-shadow-lg">
-                拋開沉悶的單向教學，這是一場結合了經典技法與真實吧檯實戰的高級感官體驗。在專業調酒師的引導下，親手調配您的專屬故事。
+            <p class="text-sm md:text-lg text-gray-200 max-w-2xl mx-auto leading-loose font-light tracking-wider drop-shadow-lg px-2">
+                拋開沉悶的單向教學，這是一場結合了經典技法與 <strong class="text-gold-300 font-medium">100% 真實吧檯實戰</strong> 的高級感官體驗。在專業調酒師一對一引導下，親手調配您的專屬微醺故事。
             </p>
-            
-            <div class="pt-8 flex flex-col items-center gap-8">
-                <button onclick="document.getElementById('booking-section').scrollIntoView({behavior: 'smooth'})" class="group relative inline-flex items-center justify-center px-14 py-5 font-serif text-lg tracking-widest text-black bg-gold-gradient rounded-full hover:scale-105 transition-transform font-bold uppercase shadow-[0_0_30px_rgba(212,175,55,0.4)]">
-                    查看方案與預約
+
+            <div class="pt-4 flex flex-col items-center gap-6">
+                <button onclick="document.getElementById('booking-section').scrollIntoView({behavior: 'smooth'})"
+                        class="group relative inline-flex items-center justify-center px-12 md:px-14 py-4 md:py-5 font-serif text-base md:text-lg tracking-widest text-black bg-gold-gradient rounded-full hover:scale-105 active:scale-95 transition-transform font-bold uppercase shadow-[0_0_35px_rgba(212,175,55,0.45)]">
+                    查看方案與立即預約 <i class="fa-solid fa-arrow-down ml-3 text-sm group-hover:translate-y-1 transition-transform"></i>
                 </button>
-                
-                <div class="flex flex-wrap justify-center items-center gap-4 text-xs md:text-sm text-gray-400 tracking-[0.1em] font-light">
-                    <span class="border border-white/10 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-location-dot mr-1 text-gold-500"></i> 尖沙咀憙酒店 5F</span>
-                    <span class="border border-white/10 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-clock mr-1 text-gold-500"></i> 逢一至四、六開放</span>
-                    <span class="border border-white/10 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-gift mr-1 text-gold-500"></i> 神秘專屬禮物</span>
+
+                <div class="flex flex-wrap justify-center items-center gap-2.5 md:gap-4 text-xs md:text-sm text-gray-300 tracking-[0.08em] font-light">
+                    <span class="border border-white/15 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-location-dot mr-1.5 text-gold-500"></i> 尖沙咀憙酒店 5F</span>
+                    <span class="border border-white/15 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-clock mr-1.5 text-gold-500"></i> 逢一至四、六 20:00</span>
+                    <span class="border border-white/15 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-sm"><i class="fa-solid fa-wine-glass mr-1.5 text-gold-500"></i> 含 3 杯調酒＋神秘禮物</span>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- 🌟 全新升級：兩大獨家賣點 -->
-    <section class="py-20 px-6 max-w-6xl mx-auto relative z-10 -mt-10">
-        <div class="grid md:grid-cols-2 gap-6">
-            
-            <!-- 賣點 1：真實吧檯實戰 -->
-            <div class="p-8 border border-gold-500/40 rounded-2xl bg-black/80 backdrop-blur-xl relative overflow-hidden group hover:border-gold-500 transition-colors duration-500 shadow-[0_10px_30px_rgba(212,175,55,0.1)]">
-                <div class="absolute -right-10 -top-10 w-40 h-40 bg-gold-500/10 blur-[50px] rounded-full group-hover:bg-gold-500/20 transition-all duration-700"></div>
-                <h3 class="text-xl font-bold mb-4 text-gold-400 flex items-center gap-3 relative z-10 tracking-widest">
-                    <span class="text-2xl">🍸</span> 100% 真實吧檯實戰
-                </h3>
-                <p class="text-gray-300 text-sm leading-relaxed relative z-10 font-light">
-                    工作坊進行期間，酒吧將維持日常營業，對一般顧客開放。您將在充滿人聲與音樂的真實 Speakeasy 氛圍中學習！當氣氛合適時，<strong class="text-white font-medium">您甚至有機會親手為現場的真實顧客調製專屬 Shot！</strong> 體驗真正調酒師在吧檯後掌控全場的刺激與魅力。
-                </p>
-            </div>
+    <!-- 🎥 KOL 現場實戰直擊 ＋ 兩大獨家賣點 -->
+    <section class="py-16 md:py-24 px-5 max-w-6xl mx-auto relative z-10">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-            <!-- 賣點 2：季刊主題制 -->
-            <div class="p-8 border-l-4 border-gold-500 rounded-r-2xl bg-gradient-to-r from-gold-900/30 to-black/80 backdrop-blur-xl flex flex-col justify-center">
-                <h3 class="text-xl font-bold mb-4 text-gold-400 flex items-center gap-3 tracking-widest">
-                    <span class="text-2xl">🗓️</span> 期間限定：季刊主題制
-                </h3>
-                <p class="text-gray-300 text-sm leading-relaxed mb-5 font-light">
-                    為保持每一次體驗的驚喜，我們<strong class="text-white font-medium">每三個月將更換全新酒單</strong> (未來將推出：7-11便利店創意調酒、水果季、茶香季等)。為慶祝首發，首三個月我們將回歸初心，帶來最原汁原味的經典，為您扎實打下調酒基礎！
-                </p>
-                <div class="self-start inline-flex items-center gap-2 px-4 py-2 bg-black/60 rounded-full text-gold-500 text-xs font-bold border border-gold-500/50 shadow-[0_0_15px_rgba(212,175,55,0.2)] tracking-widest">
-                    <span class="animate-pulse">🔥</span> 本季限定：【經典之作 The Timeless Classics】
+            <!-- 左側：直式 9:16 KOL 實戰影片播放器 -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+                <div class="relative w-full max-w-[300px] aspect-[9/16] rounded-[2rem] p-[2px] bg-gold-gradient shadow-[0_15px_50px_rgba(212,175,55,0.25)]">
+                    <div class="relative w-full h-full bg-black rounded-[30px] overflow-hidden">
+                        <video id="kol-showcase-video" autoplay muted loop playsinline
+                               class="w-full h-full object-cover">
+                            <source src="assets/kol-preview.mp4" type="video/mp4">
+                        </video>
+
+                        <!-- 頂部標籤 -->
+                        <div class="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
+                            <span class="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-gold-500/40 text-[11px] text-gold-300 tracking-wider">
+                                <i class="fa-brands fa-instagram mr-1 text-gold-400"></i> 現場直擊
+                            </span>
+                            <button onclick="toggleKolSound()"
+                                    class="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[11px] text-white hover:border-gold-400 transition-colors flex items-center gap-1.5">
+                                <i id="kol-sound-icon" class="fa-solid fa-volume-xmark"></i>
+                                <span id="kol-sound-text">開啟聲音</span>
+                            </button>
+                        </div>
+
+                        <!-- 底部觀看原片連結 -->
+                        <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex justify-center">
+                            <a href="https://www.instagram.com/reel/De_mGOjyyUq/" target="_blank" rel="noopener noreferrer"
+                               class="w-full text-center py-2.5 px-4 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-black backdrop-blur-md border border-white/20 text-xs font-medium tracking-wider text-white transition-all">
+                                <i class="fa-brands fa-instagram mr-1.5"></i> 前往觀看 IG 原片
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
+            <!-- 右側：兩大獨家賣點 -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="mb-2">
+                    <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">Why Y O'Clock</p>
+                    <h2 class="font-serif text-3xl md:text-4xl text-white font-bold tracking-wider">不只是調酒班，更是真實的一夜調酒師</h2>
+                </div>
+
+                <!-- 賣點 1：真實吧檯實戰 -->
+                <div class="p-7 border border-gold-500/40 rounded-2xl bg-black/80 backdrop-blur-xl relative overflow-hidden group hover:border-gold-500 transition-colors duration-500 shadow-[0_10px_30px_rgba(212,175,55,0.08)]">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-gold-500/10 blur-[50px] rounded-full group-hover:bg-gold-500/20 transition-all duration-700"></div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3 text-gold-400 flex items-center gap-3 relative z-10 tracking-widest">
+                        <span class="text-2xl">🍸</span> 100% 真實吧檯實戰
+                    </h3>
+                    <p class="text-gray-300 text-sm leading-relaxed relative z-10 font-light">
+                        工作坊進行期間，酒吧維持正常營業並對一般顧客開放。您將在人聲與微醺音樂的真實 Speakeasy 氛圍中學習！當氣氛熱烈時，<strong class="text-white font-medium">您甚至有機會親手為現場顧客調製專屬 Shot！</strong>體驗真正調酒師掌控全場的刺激與魅力。
+                    </p>
+                </div>
+
+                <!-- 賣點 2：季刊主題制 -->
+                <div class="p-7 border-l-4 border-gold-500 rounded-r-2xl bg-gradient-to-r from-gold-900/25 to-black/80 backdrop-blur-xl">
+                    <h3 class="text-lg md:text-xl font-bold mb-3 text-gold-400 flex items-center gap-3 tracking-widest">
+                        <span class="text-2xl">🗓️</span> 期間限定：季刊主題制
+                    </h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4 font-light">
+                        為保持每一次體驗的驚喜，我們<strong class="text-white font-medium">每三個月更換全新主題酒單</strong>（未來將陸續推出：便利店創意調酒、水果季、茶香季等）。首發前三個月回歸初心，為您扎實打下經典調酒基礎！
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-black/70 rounded-full text-gold-400 text-xs font-bold border border-gold-500/45 shadow-[0_0_15px_rgba(212,175,55,0.2)] tracking-widest">
+                        <span class="animate-pulse">🔥</span> 本季限定：【經典之作 The Timeless Classics】
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- 極致感官旅程 (三欄照片卡片版) -->
-    <section class="py-24 px-6 bg-dark-950 relative z-10 border-y border-white/5">
+    <section class="py-20 md:py-24 px-5 bg-dark-950 relative z-10 border-y border-white/5">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
+            <div class="text-center mb-14">
+                <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">The Journey</p>
                 <h2 class="font-serif text-3xl md:text-4xl text-white mb-4 tracking-wider">極致感官旅程</h2>
                 <p class="text-gray-400 font-light tracking-wide text-sm mb-6">
-                    完整沉浸式體驗，絕無冷場，包含以下專屬環節。
+                    完整沉浸式體驗，包含 3 杯完整調酒與專屬紀念環節，絕無冷場。
                 </p>
-                <div class="flex flex-col items-center justify-center gap-3">
-                    <p class="inline-flex items-center px-5 py-2 rounded-full border border-gold-500/30 bg-gold-900/20 text-gold-400 font-medium text-sm tracking-widest shadow-[0_0_15px_rgba(212,175,55,0.1)]">
-                        <i class="fa-regular fa-clock mr-2"></i> 20:00 開始 (因應人數，長度保持彈性)
+                <div class="flex flex-col items-center justify-center gap-2.5">
+                    <p class="inline-flex items-center px-5 py-2 rounded-full border border-gold-500/35 bg-gold-900/20 text-gold-400 font-medium text-xs md:text-sm tracking-widest">
+                        <i class="fa-regular fa-clock mr-2"></i> 20:00 開始（因應人數，時長保持彈性）
                     </p>
                     <p class="text-gray-500 text-xs tracking-widest font-light">* 即使只有 1 人預約，我們依然為您專屬開班 *</p>
                 </div>
             </div>
-            
+
             <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-                
-                <!-- PART 1 -->
-                <div class="glass-card rounded-xl overflow-hidden flex flex-col group border border-gold-500/20 bg-black/60">
-                    <div class="h-48 md:h-56 overflow-hidden relative">
+                <!-- PART 1 (日後可將下方 img src 換成 assets/part1.jpg) -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col group bg-black/60">
+                    <div class="h-52 overflow-hidden relative">
                         <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Welcome Drink" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700">
+                        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Welcome Drink" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700">
                     </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-grow relative">
-                        <span class="text-gold-500 text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-2 font-serif">Part I</span>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow">
+                        <span class="text-gold-500 text-xs font-bold tracking-[0.2em] uppercase mb-2 font-serif">Part I · 1st Drink</span>
                         <h3 class="text-lg md:text-xl font-bold text-white mb-3 tracking-wider">迎賓特調與經典啟發</h3>
                         <p class="text-gray-400 font-light text-sm leading-relaxed">
-                            入座後開啟金邊邀請函，享用專屬 Welcome Drink。在輕鬆微醺的氣氛中探索經典調酒的歷史故事，為接下來的實作尋找創作靈感。
+                            入座後開啟專屬金邊邀請函，享用 Welcome Drink。在輕鬆微醺的氣氛中探索經典調酒的歷史故事，為接下來的實作尋找靈感。
                         </p>
                     </div>
                 </div>
 
-                <!-- PART 2 -->
-                <div class="glass-card rounded-xl overflow-hidden flex flex-col group border border-gold-500/20 bg-black/60">
-                    <div class="h-48 md:h-56 overflow-hidden relative">
+                <!-- PART 2 (日後可將下方 img src 換成 assets/part2.jpg) -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col group bg-black/60">
+                    <div class="h-52 overflow-hidden relative">
                         <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classic Cocktail Making" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700">
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Classic Cocktail Making" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700">
                     </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-grow relative">
-                        <span class="text-gold-500 text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-2 font-serif">Part II</span>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow">
+                        <span class="text-gold-500 text-xs font-bold tracking-[0.2em] uppercase mb-2 font-serif">Part II · 2nd Drink</span>
                         <h3 class="text-lg md:text-xl font-bold text-white mb-3 tracking-wider">經典技法實作</h3>
                         <p class="text-gray-400 font-light text-sm leading-relaxed">
-                            走進專業吧台，由調酒師一對一指導。您將親自使用 Shaker (搖盪) 或 Barspoon (攪拌)，完成 Mojito, White Lady 或 Manhattan 等經典名作。
+                            走進專業吧檯，由調酒師一對一指導。您將親自使用 Shaker（搖盪）或 Barspoon（攪拌），完成 Mojito、White Lady 或 Manhattan 等經典名作。
                         </p>
                     </div>
                 </div>
 
-                <!-- PART 3 -->
-                <div class="glass-card rounded-xl overflow-hidden flex flex-col group border border-gold-500/20 bg-black/60 relative">
+                <!-- PART 3 (日後可將下方 img src 換成 assets/part3.jpg) -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col group bg-black/60 relative">
                     <div class="absolute top-4 right-4 z-20 bg-gold-gradient text-black text-[10px] font-bold px-3 py-1 rounded-full tracking-widest shadow-lg">高潮環節</div>
-                    <div class="h-48 md:h-56 overflow-hidden relative">
+                    <div class="h-52 overflow-hidden relative">
                         <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bespoke Cocktail" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Bespoke Cocktail" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700">
                     </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-grow relative">
-                        <span class="text-gold-500 text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-2 font-serif">Part III</span>
+                    <div class="p-6 md:p-8 flex flex-col flex-grow">
+                        <span class="text-gold-500 text-xs font-bold tracking-[0.2em] uppercase mb-2 font-serif">Part III · 3rd Drink</span>
                         <h3 class="text-lg md:text-xl font-bold text-white mb-3 tracking-wider">專屬特調與神秘紀念</h3>
                         <p class="text-gray-400 font-light text-sm leading-relaxed">
-                            挑選 1 款基酒搭配專屬糖漿，創作代表您的風味。情侶更可體驗「二人共創」。活動尾聲，若氣氛熱烈，更有機會為現場顧客親手調製 Shot！
+                            挑選 1 款基酒搭配手工糖漿，創作代表您的風味。情侶更可體驗「二人共創」。氣氛熱烈時更有機會親手為現場顧客調製 Shot！
                         </p>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- Booking Packages Section -->
-    <section id="booking-section" class="py-24 px-6 max-w-5xl mx-auto relative z-10 scroll-mt-10">
-        
-        <div class="text-center mb-16">
+    <!-- Booking Packages & Dynamic Calendar Section -->
+    <section id="booking-section" class="py-20 md:py-24 px-5 max-w-5xl mx-auto relative z-10 scroll-mt-10">
+        <div class="text-center mb-12">
+            <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">Reservation</p>
             <h2 class="font-serif text-3xl md:text-4xl text-white mb-4 tracking-wide">預約工坊 (Booking)</h2>
-            <p class="text-gray-400 font-light tracking-wide text-sm">請先點選方案，再於下方日曆選擇日期。<strong class="text-gold-500">1 人即可預約開班！最多容納 10 人。</strong></p>
+            <p class="text-gray-400 font-light tracking-wide text-sm">
+                請先點選方案，再於下方日曆選擇日期。<strong class="text-gold-400">1 人即可預約開班！最多容納 10 人。</strong>
+            </p>
+            <div id="kol-booking-badge" class="hidden mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400 text-gold-300 text-xs font-bold tracking-wider">
+                <i class="fa-solid fa-gift"></i> 已套用 IG KOL 專屬禮遇：預約自動加贈迎賓 Shot
+            </div>
         </div>
-        
+
         <!-- Packages -->
-        <div class="grid md:grid-cols-2 gap-8 mb-16">
+        <div class="grid md:grid-cols-2 gap-8 mb-14">
             <!-- 方案一：單人 -->
-            <div id="pkg-single" onclick="selectPackage('單人體驗 (HK$600)', 'pkg-single', 'btn-single')" class="block glass-card p-8 rounded-2xl flex flex-col border border-white/5 relative overflow-hidden group cursor-pointer transition-all duration-300 hover:border-gold-500/50">
+            <div id="pkg-single" onclick="selectPackage('單人體驗 (HK$600)', 'pkg-single', 'btn-single')"
+                 class="glass-card p-8 rounded-2xl flex flex-col relative overflow-hidden group cursor-pointer">
                 <div class="absolute inset-0 bg-gold-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <h3 class="text-lg font-serif text-gold-400 mb-2 tracking-widest uppercase relative z-10">單人體驗 (Standard)</h3>
+                <h3 class="text-lg font-serif text-gold-400 mb-1 tracking-widest uppercase relative z-10">單人體驗 (Standard)</h3>
                 <div class="text-3xl font-serif text-white mb-6 mt-2 tracking-wide relative z-10">HK$ 600 <span class="text-sm font-sans text-gray-500 font-light">/ 位</span></div>
                 <ul class="text-gray-300 space-y-3 mb-6 flex-grow font-light text-sm tracking-wide relative z-10">
-                    <li class="flex items-start">✦ 完整分站式場地及專業指導</li>
-                    <li class="flex items-start">✦ 迎賓特調 + 經典實作 + 專屬自創</li>
-                    <li class="flex items-start">✦ 嚴格限制：基酒 1 款，糖漿 2-3 款</li>
-                    <li class="flex items-start text-gold-400 font-medium">✦ 獲贈「神秘專屬紀念禮品」</li>
+                    <li class="flex items-start text-gold-300 font-medium"><span class="text-gold-500 mr-2">✦</span> 包含 3 杯完整調酒（單點價值超過 HK$450）</li>
+                    <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> 完整吧檯實戰場地及調酒師一對一指導</li>
+                    <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> 精選調配：1 款基酒搭配 2-3 款手工糖漿</li>
+                    <li class="flex items-start text-gold-400 font-medium"><span class="text-gold-500 mr-2">✦</span> 獲贈「神秘專屬紀念禮品」</li>
                 </ul>
-                <div class="mt-6 relative z-10">
-                    <button id="btn-single" class="w-full px-6 py-4 border border-gold-500 text-gold-500 font-bold uppercase tracking-widest text-[13px] rounded-lg transition-all duration-300 group-hover:bg-gold-500 group-hover:text-black shadow-[0_0_15px_rgba(212,175,55,0.1)] pointer-events-none">
-                        選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2 group-hover:animate-bounce"></i>
+                <div class="mt-4 relative z-10">
+                    <button id="btn-single" class="w-full px-6 py-4 border border-gold-500 text-gold-400 font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 group-hover:bg-gold-500 group-hover:text-black pointer-events-none">
+                        選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2"></i>
                     </button>
                 </div>
             </div>
-            
+
             <!-- 方案二：雙人 -->
-            <div id="pkg-duo" onclick="selectPackage('雙人同行 (HK$1,160)', 'pkg-duo', 'btn-duo')" class="block p-[1px] rounded-2xl bg-gold-gradient relative shadow-[0_10px_40px_rgba(212,175,55,0.15)] hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
-                <div class="absolute -top-3 right-6 bg-black text-gold-500 border border-gold-500 px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase z-20 shadow-[0_0_15px_rgba(212,175,55,0.3)] whitespace-nowrap">✨ 約會 / 閨密首選</div>
-                <div class="bg-dark-950 h-full p-8 rounded-[15px] flex flex-col relative overflow-hidden transition-all duration-300">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-full blur-3xl"></div>
-                    <h3 class="text-lg font-serif text-gold-400 mb-2 tracking-widest uppercase relative z-10">雙人同行 (Harmony Duo)</h3>
-                    <div class="text-3xl font-serif text-white mb-6 mt-2 tracking-wide relative z-10">HK$ 580 <span class="text-sm font-sans text-gray-500 font-light">/ 位</span></div>
+            <div id="pkg-duo" onclick="selectPackage('雙人同行 (HK$1,160)', 'pkg-duo', 'btn-duo')"
+                 class="p-[1.5px] rounded-2xl bg-gold-gradient relative shadow-[0_10px_40px_rgba(212,175,55,0.18)] hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                <div class="absolute -top-3.5 right-6 bg-black text-gold-400 border border-gold-500 px-4 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase z-20 shadow-[0_0_15px_rgba(212,175,55,0.3)] whitespace-nowrap">✨ 約會 / 閨密首選</div>
+                <div class="bg-dark-950 h-full p-8 rounded-[15px] flex flex-col relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-36 h-36 bg-gold-500/10 rounded-full blur-3xl"></div>
+                    <h3 class="text-lg font-serif text-gold-400 mb-1 tracking-widest uppercase relative z-10">雙人同行 (Harmony Duo)</h3>
+                    <div class="text-3xl font-serif text-white mb-1 mt-2 tracking-wide relative z-10">HK$ 580 <span class="text-sm font-sans text-gray-500 font-light">/ 位</span></div>
+                    <p class="text-xs text-gray-400 mb-5 relative z-10">共 HK$ 1,160（每位現省 HK$20）</p>
                     <ul class="text-gray-300 space-y-3 mb-6 flex-grow font-light text-sm tracking-wide relative z-10">
-                        <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> 包含所有單人體驗的頂級內容</li>
+                        <li class="flex items-start text-gold-300 font-medium"><span class="text-gold-500 mr-2">✦</span> 共包含 6 杯完整調酒 ＋ 兩份神秘專屬紀念禮品</li>
                         <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> <span class="text-white font-medium">解鎖「二人共創特調」浪漫互動環節</span></li>
-                        <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> 兩份神秘專屬紀念禮品</li>
+                        <li class="flex items-start"><span class="text-gold-500 mr-2">✦</span> 包含所有單人體驗的真實吧檯實戰內容</li>
                     </ul>
-                    <div class="mt-6 relative z-10">
-                        <button id="btn-duo" class="w-full px-6 py-4 bg-gold-gradient text-black font-bold uppercase tracking-widest text-[13px] rounded-lg transition-all duration-300 shadow-[0_5px_15px_rgba(212,175,55,0.3)] group-hover:brightness-110 pointer-events-none">
-                            選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2 group-hover:animate-bounce"></i>
+                    <div class="mt-4 relative z-10">
+                        <button id="btn-duo" class="w-full px-6 py-4 bg-gold-gradient text-black font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 shadow-[0_5px_15px_rgba(212,175,55,0.3)] group-hover:brightness-110 pointer-events-none">
+                            選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2"></i>
                         </button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 3-Month Interactive Calendar Section -->
-        <div id="calendar-section" class="scroll-mt-24 pt-8 border-t border-white/10">
+        <!-- 3-Month Dynamic Interactive Calendar -->
+        <div id="calendar-section" class="scroll-mt-20 pt-8 border-t border-white/10">
             <div class="text-center mb-8">
-                <h3 class="font-serif text-2xl md:text-3xl text-gold-500 mb-3 tracking-wide">預約日期表 (Availability)</h3>
-                <p class="text-gray-400 font-light tracking-wide text-sm">點選金色日期，系統將自動為您生成 WhatsApp 預約表單</p>
-                <p class="text-gold-500/70 text-xs mt-2 tracking-widest">⚠️ 為準備新鮮材料與專屬紀念品，敬請提前預約保留席次</p>
+                <h3 class="font-serif text-2xl md:text-3xl text-gold-400 mb-2 tracking-wide">預約日期表 (Availability)</h3>
+                <p class="text-gray-400 font-light tracking-wide text-sm">點選金色可預約日期，系統將自動為您生成 WhatsApp 預約表單</p>
+                <p class="text-gold-500/80 text-xs mt-2 tracking-widest">⚠️ 為準備新鮮材料與專屬紀念品，敬請提前預約保留席次</p>
             </div>
-            
-            <div class="glass-card p-4 md:p-10 rounded-2xl border border-gold-500/20 bg-dark-900/80">
-                <!-- Month Tabs -->
-                <div class="flex justify-center gap-4 md:gap-8 border-b border-gray-800 mb-6">
-                    <button id="tab-10" onclick="showMonth('10')" class="month-tab pb-3 text-gold-500 border-b-2 border-gold-500 font-serif text-lg md:text-xl tracking-wider transition-colors">10 月 (Oct)</button>
-                    <button id="tab-11" onclick="showMonth('11')" class="month-tab pb-3 text-gray-500 border-b-2 border-transparent hover:text-gold-400 font-serif text-lg md:text-xl tracking-wider transition-colors">11 月 (Nov)</button>
-                    <button id="tab-12" onclick="showMonth('12')" class="month-tab pb-3 text-gray-500 border-b-2 border-transparent hover:text-gold-400 font-serif text-lg md:text-xl tracking-wider transition-colors">12 月 (Dec)</button>
-                </div>
 
-                <!-- Month Grids Container -->
-                <div class="relative min-h-[300px]">
-                    
-                    <!-- October 2026 -->
-                    <div id="month-10" class="month-grid">
-                        <div class="grid grid-cols-7 gap-1 md:gap-4 text-center mb-4">
-                            <div class="text-gray-500 text-[10px] md:text-xs tracking-widest uppercase font-medium">Sun</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Mon</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Tue</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Wed</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Thu</div>
-                            <div class="text-gray-500 text-[10px] md:text-xs tracking-widest uppercase font-medium">Fri</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Sat</div>
-                        </div>
-                        <div class="grid grid-cols-7 gap-1 md:gap-4 text-center text-sm">
-                            <!-- Week 1 -->
-                            <div></div><div></div><div></div><div></div>
-                            <button onclick="openWhatsAppBooking('10月1日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">1</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">2</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('10月3日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">3</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <!-- Week 2 -->
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">4</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('10月5日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">5</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月6日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">6</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月7日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">7</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月8日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">8</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">9</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('10月10日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">10</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <!-- Week 3 -->
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">11</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('10月12日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">12</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月13日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">13</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月14日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">14</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月15日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">15</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">16</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('10月17日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">17</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <!-- Week 4 -->
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">18</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('10月19日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">19</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月20日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">20</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月21日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">21</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月22日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">22</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">23</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('10月24日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">24</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <!-- Week 5 -->
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">25</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('10月26日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">26</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月27日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">27</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月28日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">28</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('10月29日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">29</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">30</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('10月31日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">31</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                        </div>
-                    </div>
+            <div class="glass-card p-4 sm:p-6 md:p-10 rounded-2xl border border-gold-500/25 bg-dark-900/85">
+                <!-- Dynamic Month Tabs -->
+                <div id="calendar-tabs" class="flex justify-center gap-4 sm:gap-8 border-b border-gray-800 mb-6"></div>
 
-                    <!-- November 2026 -->
-                    <div id="month-11" class="month-grid hidden">
-                        <div class="grid grid-cols-7 gap-1 md:gap-4 text-center mb-4">
-                            <div class="text-gray-500 text-[10px] md:text-xs tracking-widest uppercase font-medium">Sun</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Mon</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Tue</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Wed</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Thu</div>
-                            <div class="text-gray-500 text-[10px] md:text-xs tracking-widest uppercase font-medium">Fri</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Sat</div>
-                        </div>
-                        <div class="grid grid-cols-7 gap-1 md:gap-4 text-center text-sm">
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">1</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('11月2日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">2</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月3日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">3</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月4日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">4</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月5日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">5</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">6</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('11月7日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">7</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">8</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('11月9日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">9</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月10日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">10</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月11日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">11</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月12日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">12</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">13</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('11月14日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">14</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">15</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('11月16日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">16</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月17日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">17</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月18日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">18</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月19日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">19</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">20</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('11月21日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">21</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">22</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('11月23日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">23</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月24日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">24</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月25日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">25</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('11月26日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">26</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">27</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('11月28日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">28</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">29</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('11月30日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">30</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                        </div>
-                    </div>
+                <!-- Dynamic Month Grids -->
+                <div id="calendar-grids" class="relative min-h-[280px]"></div>
 
-                    <!-- December 2026 -->
-                    <div id="month-12" class="month-grid hidden">
-                        <div class="grid grid-cols-7 gap-1 md:gap-4 text-center mb-4">
-                            <div class="text-gray-500 text-[10px] md:text-xs tracking-widest uppercase font-medium">Sun</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Mon</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Tue</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Wed</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Thu</div>
-                            <div class="text-gray-500 text-[10px] md:text-xs tracking-widest uppercase font-medium">Fri</div>
-                            <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Sat</div>
-                        </div>
-                        <div class="grid grid-cols-7 gap-1 md:gap-4 text-center text-sm">
-                            <div></div><div></div>
-                            <button onclick="openWhatsAppBooking('12月1日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">1</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月2日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">2</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月3日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">3</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">4</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('12月5日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">5</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">6</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('12月7日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">7</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月8日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">8</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月9日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">9</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月10日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">10</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">11</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('12月12日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">12</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">13</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('12月14日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">14</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月15日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">15</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月16日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">16</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月17日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">17</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">18</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('12月19日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">19</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">20</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('12月21日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">21</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月22日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">22</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月23日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">23</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月24日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">24</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">25</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('12月26日 (六)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">26</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            
-                            <div class="relative p-1 py-2 md:p-3 rounded-lg border border-gray-800/30 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed"><span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">27</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 font-medium tracking-wider leading-none">休息日</span></div>
-                            <button onclick="openWhatsAppBooking('12月28日 (一)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">28</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月29日 (二)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">29</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月30日 (三)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">30</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                            <button onclick="openWhatsAppBooking('12月31日 (四)', '20:00')" class="relative p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-600 hover:text-white hover:scale-105 transition-all shadow-[0_0_15px_rgba(212,175,55,0.15)] flex flex-col items-center justify-center group"><span class="font-bold text-sm md:text-lg leading-none mb-1">31</span><span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/70 group-hover:text-white font-medium tracking-wider leading-none">餘 10 席</span></button>
-                        </div>
-                    </div>
-                </div>
-                <!-- Month Grids Container End -->
-                    <span class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-gold-900/40 border border-gold-500"></div> 可預約 (點擊發送 WhatsApp)</span>
-                    <span class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-black/40 border border-gray-600/50"></div> 休息日</span>
+                <!-- Calendar Legend -->
+                <div class="flex flex-wrap justify-center gap-5 mt-6 pt-5 border-t border-white/10 text-xs text-gray-400">
+                    <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-gold-900/40 border border-gold-500 inline-block"></span> 可預約 (點擊開啟 WhatsApp)</span>
+                    <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-black/40 border border-gray-700 inline-block"></span> 休息日 / 已過期</span>
+                    <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-red-950/60 border border-red-700/60 inline-block"></span> 已滿額</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- FAQ Section -->
-    <section class="py-24 px-6 max-w-4xl mx-auto relative z-10">
-        <div class="text-center mb-16">
-            <h2 class="font-serif text-3xl md:text-4xl text-white mb-4 tracking-wide">常見問題 (FAQ)</h2>
-            <p class="text-gray-400 font-light tracking-wide text-sm">預約前，請先詳細閱讀本工坊的規則</p>
+    <section class="py-16 md:py-24 px-5 max-w-4xl mx-auto relative z-10">
+        <div class="text-center mb-12">
+            <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif mb-2">Q & A</p>
+            <h2 class="font-serif text-3xl md:text-4xl text-white mb-3 tracking-wide">常見問題 (FAQ)</h2>
+            <p class="text-gray-400 font-light tracking-wide text-sm">預約前，歡迎了解本工坊的貼心安排</p>
         </div>
-        
+
         <div class="space-y-4">
             <details class="glass-card rounded-xl group">
-                <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 text-white text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
+                <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
                     <span>我只有一個人，可以報名嗎？</span>
-                    <span class="transition group-open:rotate-180 text-gold-500">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </span>
+                    <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
                 </summary>
-                <div class="text-gray-300 mt-2 group-open:animate-fadeIn px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
                     絕對歡迎！為了讓每一位想體驗調酒的客人都能隨時前來，我們的門檻極低，1 人即可開班。您將在真實營業的酒吧氛圍中，享受專屬您的調酒時光。
                 </div>
             </details>
+
             <details class="glass-card rounded-xl group">
-                <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 text-white text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
+                <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
                     <span>什麼是「真實吧檯實戰」？</span>
-                    <span class="transition group-open:rotate-180 text-gold-500">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </span>
+                    <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
                 </summary>
-                <div class="text-gray-300 mt-2 group-open:animate-fadeIn px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
                     有別於一般封閉教室，我們的工作坊在酒吧營業期間進行。這代表您將沉浸在人聲與音樂的真實 Speakeasy 中，如果現場氣氛合適，甚至有機會親手將您調製的 Shot 送給現場其他顧客品嚐，體驗真正的調酒師日常。
                 </div>
             </details>
+
             <details class="glass-card rounded-xl group">
-                <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 text-white text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
-                    <span>為什麼建議提前預約？</span>
-                    <span class="transition group-open:rotate-180 text-gold-500">
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </span>
+                <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
+                    <span>工作坊使用什麼語言授課？</span>
+                    <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
                 </summary>
-                <div class="text-gray-300 mt-2 group-open:animate-fadeIn px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
-                    為了給您最完美的體驗，我們需要為每位學員提前準備新鮮的調酒食材與專屬的神秘紀念品，確保活動當日的流程與品質達到最高標準，因此強烈建議您盡早預約保留席次。
+                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                    支援廣東話、英文及普通話授課！預約時可於 WhatsApp 備註慣用語言，調酒師會配合您的語言節奏進行講解與互動。
+                </div>
+            </details>
+
+            <details class="glass-card rounded-xl group">
+                <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
+                    <span>不喝酒或酒量淺可以參加嗎？</span>
+                    <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                    完全可以！我們可依個人需求，為您客製調整酒精濃度，或提供無酒精 Mocktail 特調版本，同樣能體驗搖盪、調配與精美裝飾的樂趣（預約時註明即可）。
+                </div>
+            </details>
+
+            <details class="glass-card rounded-xl group">
+                <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
+                    <span>可以安排私人包場、生日派對或公司 Team Building 嗎？</span>
+                    <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                    當然可以！工作坊每場最多可容納 10 人，非常適合朋友慶生、閨密聚會或小型企業 Team Building。如有包場、特殊時段或客製化需求，歡迎直接點擊右下角 WhatsApp 專人洽詢。
+                </div>
+            </details>
+
+            <details class="glass-card rounded-xl group">
+                <summary class="flex justify-between items-center font-medium cursor-pointer p-5 md:p-6 text-white text-base md:text-lg font-serif tracking-wide hover:text-gold-400 transition-colors">
+                    <span>為什麼建議提前預約？</span>
+                    <span class="transition group-open:rotate-180 text-gold-500 ml-3"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <div class="text-gray-300 px-5 md:px-6 pb-6 font-light text-sm leading-relaxed border-t border-gold-500/20 pt-4">
+                    為了給您最完美的體驗，我們需要為每位學員提前準備新鮮的調酒食材與專屬的神秘紀念品（包含您的客製專屬邀請函），確保活動當日的流程與品質達到最高標準，因此強烈建議盡早預約保留席次。
                 </div>
             </details>
         </div>
     </section>
 
-    <footer class="py-8 text-center border-t border-white/10 relative z-10 bg-black">
+    <!-- 地點與交通指南 -->
+    <section class="py-16 px-5 max-w-5xl mx-auto relative z-10 border-t border-white/10">
+        <div class="glass-card rounded-2xl p-7 md:p-10 grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-4">
+                <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-serif">Location & Access</p>
+                <h2 class="font-serif text-2xl md:text-3xl text-white tracking-wide">地點與交通指南</h2>
+                <div class="space-y-3 text-sm text-gray-300 font-light">
+                    <p class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-gold-500 mt-1"></i>
+                        <span><strong class="text-white font-medium">地址：</strong>尖沙咀棉登徑 7 號憙酒店 5 樓<br><span class="text-gray-400 text-xs">5/F, Xi Hotel, 7 Minden Avenue, Tsim Sha Tsui</span></span>
+                    </p>
+                    <p class="flex items-start gap-3">
+                        <i class="fa-solid fa-train-subway text-gold-500 mt-1"></i>
+                        <span><strong class="text-white font-medium">港鐵指引：</strong>尖沙咀站 G 出口 / 尖東站 N1 或 K 出口，步行約 3–5 分鐘即達。</span>
+                    </p>
+                    <p class="flex items-start gap-3">
+                        <i class="fa-regular fa-clock text-gold-500 mt-1"></i>
+                        <span><strong class="text-white font-medium">工作坊時段：</strong>逢星期一至四、星期六 20:00 開始（需提前預約）</span>
+                    </p>
+                </div>
+            </div>
+            <div class="md:col-span-5 flex flex-col gap-3">
+                <a href="https://maps.google.com/?q=Xi+Hotel+7+Minden+Avenue+Tsim+Sha+Tsui+Hong+Kong" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-4 px-6 rounded-xl bg-gold-gradient text-black font-bold text-sm tracking-widest uppercase text-center shadow-[0_5px_20px_rgba(212,175,55,0.3)] hover:brightness-110 transition-all">
+                    <i class="fa-solid fa-map-location-dot mr-2"></i> 打開 Google Maps 導航
+                </a>
+                <a href="https://wa.me/85259628198" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3.5 px-6 rounded-xl border border-gold-500/50 text-gold-400 font-medium text-sm tracking-wider text-center hover:bg-gold-500/10 transition-all">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp 查詢 / 包場聯絡
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center border-t border-white/10 relative z-10 bg-black">
         <p class="text-gray-500 text-xs tracking-widest uppercase font-light">© 2026 Y O'Clock Speakeasy Mixology Workshop.</p>
     </footer>
 
+    <!-- 📱 手機版底部懸浮快速預約條 -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-black/90 backdrop-blur-lg border-t border-gold-500/30 px-4 py-3 flex items-center justify-between gap-3">
+        <div class="text-left">
+            <p class="text-[11px] text-gold-400 font-bold tracking-wider">1 人即開班 · 含 3 杯調酒</p>
+            <p class="text-xs text-white font-serif">HK$ 580 起 / 位</p>
+        </div>
+        <button onclick="document.getElementById('booking-section').scrollIntoView({behavior: 'smooth'})"
+                class="px-5 py-2.5 rounded-full bg-gold-gradient text-black font-bold text-xs tracking-widest uppercase shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+            立即選日期
+        </button>
+    </div>
+
+    <!-- 💬 浮動 WhatsApp 按鈕 -->
+    <div class="fixed bottom-20 md:bottom-8 right-5 md:right-8 z-50 flex flex-col items-end group">
+        <span class="mb-2 bg-dark-900 text-gold-400 text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg tracking-wide whitespace-nowrap border border-gold-500/30">WhatsApp 專人查詢</span>
+        <a href="https://wa.me/85259628198" target="_blank" rel="noopener noreferrer"
+           class="bg-[#25D366] text-white w-13 h-13 md:w-14 md:h-14 p-3 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.35)] hover:scale-110 transition-transform flex items-center justify-center relative">
+            <div class="absolute inset-0 rounded-full border-2 border-[#25D366] animate-ping opacity-70"></div>
+            <i class="fa-brands fa-whatsapp text-2xl md:text-3xl relative z-10"></i>
+        </a>
+    </div>
+
     <script>
-        // 記憶客人選擇的方案
+        // ============================================================
+        // 🔧 日期席位手動設定區 (之後要調整某天狀態，只要在這裡加一行即可)
+        // 格式："YYYY-MM-DD": "狀態文字"
+        // 若設為 "已滿額"，該日期將自動鎖定不可點擊
+        // ============================================================
+        const seatOverrides = {
+            // 範例（取消前面的 // 即可啟用）：
+            // "2026-12-12": "餘 2 席",
+            // "2026-12-24": "已滿額",
+        };
+
+        // 偵測 KOL 推薦參數 (?ref=kol 或 ?ref=igreel)
+        const urlParams = new URLSearchParams(window.location.search);
+        const refParam = (urlParams.get('ref') || '').toLowerCase();
+        const isKolReferral = refParam === 'kol' || refParam === 'igreel' || urlParams.has('kol');
+
         let userSelectedPackage = "";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (isKolReferral) {
+                document.getElementById('kol-vip-banner')?.classList.remove('hidden');
+                document.getElementById('kol-booking-badge')?.classList.remove('hidden');
+            }
+            renderDynamicCalendar();
+        });
+
+        function toggleKolSound() {
+            const video = document.getElementById('kol-showcase-video');
+            const icon = document.getElementById('kol-sound-icon');
+            const text = document.getElementById('kol-sound-text');
+            if (!video) return;
+
+            video.muted = !video.muted;
+            if (video.muted) {
+                icon.className = 'fa-solid fa-volume-xmark';
+                text.textContent = '開啟聲音';
+            } else {
+                icon.className = 'fa-solid fa-volume-high text-gold-400';
+                text.textContent = '聲音已開啟';
+                video.play().catch(() => {});
+            }
+        }
 
         function selectPackage(pkgName, cardId, btnId) {
             userSelectedPackage = pkgName;
-            
-            document.getElementById('pkg-single').classList.remove('ring-2', 'ring-gold-500', 'bg-gold-500/10', 'border-gold-500');
+
+            document.getElementById('pkg-single').classList.remove('ring-2', 'ring-gold-500', 'bg-gold-500/10');
             document.getElementById('pkg-duo').classList.remove('ring-2', 'ring-gold-500');
-            
-            document.getElementById('btn-single').innerHTML = '選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2 group-hover:animate-bounce"></i>';
-            document.getElementById('btn-single').className = 'w-full px-6 py-4 border border-gold-500 text-gold-500 font-bold uppercase tracking-widest text-[13px] rounded-lg transition-all duration-300 group-hover:bg-gold-500 group-hover:text-black shadow-[0_0_15px_rgba(212,175,55,0.1)] pointer-events-none';
-            
-            document.getElementById('btn-duo').innerHTML = '選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2 group-hover:animate-bounce"></i>';
-            document.getElementById('btn-duo').className = 'w-full px-6 py-4 bg-gold-gradient text-black font-bold uppercase tracking-widest text-[13px] rounded-lg transition-all duration-300 shadow-[0_5px_15px_rgba(212,175,55,0.3)] group-hover:brightness-110 pointer-events-none';
-            
-            document.getElementById(cardId).classList.add('ring-2', 'ring-gold-500', 'border-gold-500');
-            if(cardId === 'pkg-single') document.getElementById(cardId).classList.add('bg-gold-500/10');
-            
+
+            document.getElementById('btn-single').innerHTML = '選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2"></i>';
+            document.getElementById('btn-single').className = 'w-full px-6 py-4 border border-gold-500 text-gold-400 font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 group-hover:bg-gold-500 group-hover:text-black pointer-events-none';
+
+            document.getElementById('btn-duo').innerHTML = '選擇方案並查看日曆 <i class="fa-solid fa-arrow-down ml-2"></i>';
+            document.getElementById('btn-duo').className = 'w-full px-6 py-4 bg-gold-gradient text-black font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 shadow-[0_5px_15px_rgba(212,175,55,0.3)] group-hover:brightness-110 pointer-events-none';
+
+            document.getElementById(cardId).classList.add('ring-2', 'ring-gold-500');
+            if (cardId === 'pkg-single') document.getElementById(cardId).classList.add('bg-gold-500/10');
+
             const activeBtn = document.getElementById(btnId);
             activeBtn.innerHTML = '✅ 已選擇！請點擊下方日期';
-            activeBtn.className = 'w-full px-6 py-4 bg-white text-black font-bold uppercase tracking-widest text-[13px] rounded-lg transition-all duration-300 pointer-events-none shadow-[0_0_20px_rgba(255,255,255,0.2)]';
-            
+            activeBtn.className = 'w-full px-6 py-4 bg-white text-black font-bold uppercase tracking-widest text-[13px] rounded-xl transition-all duration-300 pointer-events-none shadow-[0_0_20px_rgba(255,255,255,0.25)]';
+
             document.getElementById('calendar-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        function showMonth(monthId) {
-            document.querySelectorAll('.month-grid').forEach(el => el.classList.add('hidden'));
-            document.getElementById('month-' + monthId).classList.remove('hidden');
-            
-            document.querySelectorAll('.month-tab').forEach(el => {
-                el.classList.remove('text-gold-500', 'border-gold-500');
+        function renderDynamicCalendar() {
+            const tabsContainer = document.getElementById('calendar-tabs');
+            const gridsContainer = document.getElementById('calendar-grids');
+            if (!tabsContainer || !gridsContainer) return;
+
+            const now = new Date();
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const weekdaysZh = ['日', '一', '二', '三', '四', '五', '六'];
+            const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+            tabsContainer.innerHTML = '';
+            gridsContainer.innerHTML = '';
+
+            for (let m = 0; m < 3; m++) {
+                const target = new Date(now.getFullYear(), now.getMonth() + m, 1);
+                const year = target.getFullYear();
+                const month = target.getMonth();
+                const monthNum = month + 1;
+                const tabLabel = `${year !== now.getFullYear() ? year + '年' : ''}${monthNum} 月 (${monthsEn[month]})`;
+
+                // 建立月份 Tab
+                const tabBtn = document.createElement('button');
+                tabBtn.id = `dyn-tab-${m}`;
+                tabBtn.className = `dyn-month-tab pb-3 font-serif text-base sm:text-xl tracking-wider transition-colors border-b-2 ${
+                    m === 0 ? 'text-gold-400 border-gold-500' : 'text-gray-500 border-transparent hover:text-gold-300'
+                }`;
+                tabBtn.textContent = tabLabel;
+                tabBtn.onclick = () => showDynamicMonth(m);
+                tabsContainer.appendChild(tabBtn);
+
+                // 建立月份 Grid 容器
+                const gridWrap = document.createElement('div');
+                gridWrap.id = `dyn-month-${m}`;
+                gridWrap.className = `dyn-month-grid ${m === 0 ? '' : 'hidden'}`;
+
+                // 星期表頭
+                const headerHtml = `
+                    <div class="grid grid-cols-7 gap-1 md:gap-3 text-center mb-3">
+                        <div class="text-gray-500 text-[10px] md:text-xs tracking-widest uppercase font-medium">Sun</div>
+                        <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Mon</div>
+                        <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Tue</div>
+                        <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Wed</div>
+                        <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Thu</div>
+                        <div class="text-gray-500 text-[10px] md:text-xs tracking-widest uppercase font-medium">Fri</div>
+                        <div class="text-gold-400 text-[10px] md:text-xs tracking-widest uppercase font-bold">Sat</div>
+                    </div>
+                `;
+
+                const firstDayOfWeek = target.getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                let cellsHtml = '<div class="grid grid-cols-7 gap-1 md:gap-3 text-center text-sm">';
+
+                for (let blank = 0; blank < firstDayOfWeek; blank++) {
+                    cellsHtml += '<div></div>';
+                }
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const cellDate = new Date(year, month, d);
+                    const dow = cellDate.getDay();
+                    const isoKey = `${year}-${String(monthNum).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                    const isPast = cellDate < todayStart;
+                    const isOpenDay = [1, 2, 3, 4, 6].includes(dow);
+                    const overrideText = seatOverrides[isoKey];
+                    const isFull = overrideText === '已滿額';
+
+                    if (isPast) {
+                        cellsHtml += `
+                            <div class="p-1 py-2 md:p-3 rounded-lg border border-gray-900 bg-black/30 text-gray-700 flex flex-col items-center justify-center cursor-not-allowed">
+                                <span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-40">${d}</span>
+                                <span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-700 leading-none">已過期</span>
+                            </div>`;
+                    } else if (!isOpenDay) {
+                        cellsHtml += `
+                            <div class="p-1 py-2 md:p-3 rounded-lg border border-gray-800/40 bg-black/40 text-gray-600 flex flex-col items-center justify-center cursor-not-allowed">
+                                <span class="font-bold text-sm md:text-lg leading-none mb-1 opacity-50">${d}</span>
+                                <span class="text-[8px] md:text-[10px] whitespace-nowrap text-gray-600 leading-none">休息日</span>
+                            </div>`;
+                    } else if (isFull) {
+                        cellsHtml += `
+                            <div class="p-1 py-2 md:p-3 rounded-lg border border-red-900/40 bg-red-950/25 text-red-400/70 flex flex-col items-center justify-center cursor-not-allowed">
+                                <span class="font-bold text-sm md:text-lg leading-none mb-1">${d}</span>
+                                <span class="text-[8px] md:text-[10px] whitespace-nowrap leading-none">已滿額</span>
+                            </div>`;
+                    } else {
+                        const statusLabel = overrideText || '餘 10 席';
+                        const dateLabel = `${year}年${monthNum}月${d}日 (${weekdaysZh[dow]})`;
+                        cellsHtml += `
+                            <button onclick="openWhatsAppBooking('${dateLabel}', '20:00')"
+                                    class="p-1 py-2 md:p-3 rounded-lg border border-gold-500/50 bg-gold-900/20 text-gold-300 hover:bg-gold-500 hover:text-black hover:scale-105 transition-all shadow-[0_0_12px_rgba(212,175,55,0.12)] flex flex-col items-center justify-center group">
+                                <span class="font-bold text-sm md:text-lg leading-none mb-1">${d}</span>
+                                <span class="text-[8px] md:text-[10px] whitespace-nowrap text-gold-500/85 group-hover:text-black font-medium leading-none">${statusLabel}</span>
+                            </button>`;
+                    }
+                }
+
+                cellsHtml += '</div>';
+                gridWrap.innerHTML = headerHtml + cellsHtml;
+                gridsContainer.appendChild(gridWrap);
+            }
+        }
+
+        function showDynamicMonth(index) {
+            document.querySelectorAll('.dyn-month-grid').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`dyn-month-${index}`)?.classList.remove('hidden');
+
+            document.querySelectorAll('.dyn-month-tab').forEach(el => {
+                el.classList.remove('text-gold-400', 'border-gold-500');
                 el.classList.add('text-gray-500', 'border-transparent');
             });
-            
-            const activeTab = document.getElementById('tab-' + monthId);
-            activeTab.classList.remove('text-gray-500', 'border-transparent');
-            activeTab.classList.add('text-gold-500', 'border-gold-500');
+
+            const activeTab = document.getElementById(`dyn-tab-${index}`);
+            if (activeTab) {
+                activeTab.classList.remove('text-gray-500', 'border-transparent');
+                activeTab.classList.add('text-gold-400', 'border-gold-500');
+            }
         }
 
         function openWhatsAppBooking(dateStr, timeStr) {
             const phone = "85259628198";
-            const finalPackageStr = userSelectedPackage !== "" ? userSelectedPackage : "單人體驗($600) / 雙人同行($1160) (請註明)";
-            
+            const finalPackageStr = userSelectedPackage !== "" ? userSelectedPackage : "單人體驗($600) / 雙人同行($1,160) (請註明)";
+            const kolLine = isKolReferral ? "\n📌 來源：IG KOL 影片推薦（專享迎賓 Shot）" : "";
+
             const text = `【Y O'Clock 調酒工作坊 - 預約登記表】
 你好，我想預約：
 
@@ -548,22 +681,14 @@
 👥 預約人數：____ 位 (1-10人)
 👤 代表姓名：________
 🥂 選擇方案：${finalPackageStr}
-⚠️ 過敏/零酒精需求：無 / 有(請註明)
+🗣️ 慣用語言：廣東話 / 英文 / 普通話
+⚠️ 過敏/無酒精 Mocktail 需求：無 / 有(請註明)${kolLine}
 
-*(為準備您的專屬禮品與材料，請填寫上方資料後發送，我們將盡快確認。)*`;
-            
+*(為準備您的專屬禮品、邀請函與材料，請填寫上方資料後發送，我們將盡快確認。)*`;
+
             const encodedText = encodeURIComponent(text);
             window.open(`https://wa.me/${phone}?text=${encodedText}`, '_blank');
         }
     </script>
-
-    <!-- 浮動 WhatsApp 按鈕 -->
-    <div class="fixed bottom-8 right-8 z-50 flex flex-col items-end group">
-        <span class="mb-2 bg-dark-900 text-gold-400 text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg tracking-wide whitespace-nowrap border border-gold-500/30">WhatsApp 專人查詢</span>
-        <a href="https://wa.me/85259628198" target="_blank" class="bg-[#25D366] text-white w-14 h-14 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.3)] hover:scale-110 transition-transform flex items-center justify-center relative">
-            <div class="absolute inset-0 rounded-full border-2 border-[#25D366] animate-ping opacity-75"></div>
-            <i class="fa-brands fa-whatsapp text-3xl relative z-10"></i>
-        </a>
-    </div>
 </body>
 </html>
